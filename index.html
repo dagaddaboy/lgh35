@@ -851,8 +851,13 @@ function stool(g,w,d,m){box(-w/2,w/2,.43,.46,-d/2,d/2,mat.birch,g);legs(g,w,d,.4
 function pixelCabinet(g,w,d,m){box(-w/2,w/2,.36,1.26,-d/2,d/2,m,g);legs(g,w,d,.36,m,.03,.02);
   const pal=[0x1f5a4a,0xf4f4f2,0x433a5e,0x16181a,0xf2b81e,0x4f9a3c,0x5aa8d0,0xc5306f,0x24318a];const cw=(w-.02)/4,ch=.9/6;
   for(let r=0;r<6;r++)for(let c=0;c<4;c++){const x0=-w/2+.01+c*cw,y0=.36+r*ch;box(x0+.003,x0+cw-.003,y0+.003,y0+ch-.003,d/2,d/2+.008,M(pal[(r*5+c*3+r*c)%pal.length],{roughness:.4}),g);}}
-function sideboardTv(g,w,d,m){box(-w/2,w/2,.17,.75,-d/2,d/2,m,g);legs(g,w,d,.17,m,.06,.02);
-  for(const x of[-w/6,w/6])box(x-.004,x+.004,.19,.73,d/2,d/2+.004,mat.darkwood,g);for(const y of[.34,.53])box(-w/6,w/6,y-.004,y+.004,d/2,d/2+.004,mat.darkwood,g);
+function sideboardTeak(g,w,d,m){box(-w/2,w/2,.17,.75,-d/2,d/2,m,g);legs(g,w,d,.17,m,.06,.02);
+  for(const x of[-w/6,w/6])box(x-.004,x+.004,.19,.73,d/2,d/2+.004,mat.darkwood,g);for(const y of[.34,.53])box(-w/6,w/6,y-.004,y+.004,d/2,d/2+.004,mat.darkwood,g);}
+// wall-mounted OLED (Sony BRAVIA 6, 65"): thin panel, deeper electronics box on the back of the lower half; w = width, d = total depth, y = lower edge
+const oledFrame=M(0x2b2c2e,{roughness:.45,metalness:.3}),oledGlass=M(0x0a0c0d,{roughness:.06,metalness:.1});
+function tvOled(g,w,d,m){const h=w*.5775,t=.009;box(-w*.3,w*.3,.06,h*.58,-d/2,d/2-t,oledFrame,g);
+  box(-w/2,w/2,0,h,d/2-t,d/2,oledFrame,g);box(-w/2+.005,w/2-.005,.012,h-.005,d/2,d/2+.0008,oledGlass,g);}
+function sideboardTv(g,w,d,m){sideboardTeak(g,w,d,m);
   const tw=Math.min(1.0,w-.3);box(-tw/2-.1,tw/2-.1,.75,.77,-d/2+.08,-d/2+.28,mat.frame,g);box(-tw/2-.1,tw/2-.1,.82,.82+tw*.6,-d/2+.12,-d/2+.16,mat.frame,g);
   box(-tw/2-.06,tw/2-.14,.86,.78+tw*.6,-d/2+.159,-d/2+.163,mat.screen,g);box(-.14,-.06,.77,.82,-d/2+.12,-d/2+.16,mat.frame,g);}
 function speaker(g,w,d,m){box(-w/2,w/2,.03,1.0,-d/2,d/2,m,g);box(-w/2-.03,w/2+.03,0,.03,-d/2-.03,d/2+.03,m,g);}
@@ -1052,6 +1057,8 @@ const CAT={
   stool:{name:'Pall',w:.35,d:.35,m:mat.white,b:stool},
   pixelCabinet:{name:'Skåp med färgrutor',w:.62,d:.4,m:mat.white,b:pixelCabinet},
   sideboardTv:{name:'Sideboard teak med TV',w:1.8,d:.45,m:mat.teak,b:sideboardTv},
+  sideboardTeak:{name:'Sideboard teak',w:1.8,d:.45,m:mat.teak,b:sideboardTeak},
+  tvOled65:{name:'TV 65" OLED på vägg (Sony BRAVIA 6)',w:1.446,d:.045,m:mat.black,b:tvOled,y0:.85},
   speaker:{name:'Golvhögtalare',w:.22,d:.3,m:mat.speakerblk,b:speaker},
   coffeeBirch:{name:'Soffbord, björk',w:.65,d:.65,m:mat.birch,b:coffeeBirch},
   spindleArmchair:{name:'Pinnfåtölj',w:.62,d:.62,m:mat.white,b:spindleArmchair},
@@ -1283,11 +1290,11 @@ const CATS=[['Soffor & fåtöljer','landskrona landskronaR landskronaL sofa armc
   ['Stolar, pallar & bänkar','chair spindlechair kitchenbench tripptrapp deskChair stool roundStool stepStool bench lowBench hallBench storageBench'],
   ['Sängar','bed bunkBed crib nightstand nightstandLegs bedsideCube'],
   ['Klädkammare','klkIdag klkForslag'],
-  ['Förvaring','wardrobe dresser chestPine retroDresser chestTv shelf greyShelf stringShelf stringShelfBlack ivar pixelCabinet recordCabinet sideboardTv tvbench shoeCabinet shoeRack coatRack storageBox toyStorage'],
+  ['Förvaring','wardrobe dresser chestPine retroDresser chestTv shelf greyShelf stringShelf stringShelfBlack ivar pixelCabinet recordCabinet sideboardTv sideboardTeak tvbench shoeCabinet shoeRack coatRack storageBox toyStorage'],
   ['Belysning','lamp uplight pendant bumling flowerpot pleatLamp mushroomLamp callaLamp shadeLamp clampLamp'],
   ['Balkong','outdoorSofa outdoorChair outdoorTable raisedPlanter storagePile foldedChairs'],
   ['Tavlor & speglar',Object.keys(ART_CAT).join(' ')],
-  ['Övrigt','tvWall speaker rug plant potPlant terraPot']].map(([n,k])=>[n,k.split(' ')]);
+  ['Övrigt','tvWall tvOled65 speaker rug plant potPlant terraPot']].map(([n,k])=>[n,k.split(' ')]);
 {const seen=new Set(CATS.flatMap(c=>c[1]));const rest=Object.keys(CAT).filter(k=>!seen.has(k));if(rest.length)CATS[CATS.length-1][1].push(...rest);}
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 function renderCatalog(q){const s=$('addType'),cur=s.value;s.textContent='';const nq=norm(q||'').trim();let first=null;
