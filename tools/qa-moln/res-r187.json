@@ -1,0 +1,64 @@
+{
+ "revision": "187",
+ "fp": {
+  "walls": {
+   "tri": 2256,
+   "sx": -2000.21,
+   "sy": 9295.75,
+   "sz": -2929.95
+  },
+  "fixed": {
+   "tri": 33440,
+   "sx": -215042.73,
+   "sy": 86421.89,
+   "sz": -201203.12
+  },
+  "ctx": {
+   "tri": 264,
+   "sx": -557.79,
+   "sy": 314.52,
+   "sz": -504.48
+  },
+  "furn": {
+   "tri": 6604,
+   "sx": 6960.83,
+   "sy": 15809.89,
+   "sz": 32207.83
+  }
+ },
+ "lamps": 11,
+ "doors": 8,
+ "boxCount": 125,
+ "boxesHash": 3844,
+ "composer": true,
+ "gtao": true,
+ "toneMapping": 7,
+ "dayPrograms": 23,
+ "gtaoHidesTransparent": {
+  "before": 309,
+  "during": 294,
+  "after": 309
+ },
+ "nightPrograms": 29,
+ "programsAfterLampToggle": 29,
+ "pt": {
+  "samples": 1,
+  "secs": 14.742
+ },
+ "errors": [],
+ "warnings": [
+  "[.WebGL-0x24ac001bec00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x24ac001bec00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+  "WebGLPathTracer: This class has been deprecated and will be removed in a future release. Use \"WebGPUPathTracer\" instead.",
+  "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+  "MeshBVH: \"maxLeafTris\" option has been deprecated. Use \"targetLeafSize\", instead.",
+  "THREE.MeshPhysicalMaterial: The \"iridescenceThicknessRange\" property has been replaced by \"iridescenceThicknessMinimum\" and \"iridescenceThicknessMaximum\".",
+  "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+ ],
+ "blocked": [],
+ "cdn": [
+  "three-gpu-pathtracer@0.0.28",
+  "three-mesh-bvh@0.9.18",
+  "three@0.187.0"
+ ]
+}
