@@ -25,9 +25,9 @@ Svara och skriv UI-texter på **svenska**. Henrik vill ha korta, sakliga svar me
 
 ## Arkitektur i `index.html`
 
-- **Laddning:** ett `<script type="module">` importerar three **r170** (importmap mot `three@0.170.0`) med OrbitControls, BufferGeometryUtils, RoomEnvironment, EffectComposer/RenderPass/GTAOPass/OutputPass. Det sätter `window.THREE` (shim: `THREE.BufferGeometryUtils.mergeBufferGeometries = mergeGeometries`) och `window.MODERN`, och kör sedan appen.
+- **Laddning:** ett `<script type="module">` importerar three **r187** (importmap mot `three@0.187.0`, `build/three.module.js` + `three.core.js`; r18x har ingen `.min.js`) med OrbitControls, BufferGeometryUtils, RoomEnvironment, EffectComposer/RenderPass/GTAOPass/OutputPass. Det sätter `window.THREE` (shim: `THREE.BufferGeometryUtils.mergeBufferGeometries = mergeGeometries`) och `window.MODERN`, och kör sedan appen.
 - **Appen** ligger i `<script type="text/plain" id="appsrc">` och körs som **klassiskt skript (inte strict mode)**, inslagen i en IIFE. Gör den inte till en modul utan att granska block-scopade funktioner.
-- Path tracern laddas vid behov: `window.loadPT()` → `three-gpu-pathtracer@0.0.23` + `three-mesh-bvh@0.8.3`. Nyare pathtracer-versioner kräver three ≥ 0.180/0.185.
+- Path tracern laddas vid behov: `window.loadPT()` → `three-gpu-pathtracer@0.0.28` + `three-mesh-bvh@0.9.18`. 0.0.28 är den sista med `WebGLPathTracer`; från 0.0.29 finns bara WebGPU.
 - Firebase compat SDK 10.12.2 (app, auth, firestore) med Google-inloggning.
 - Sektioner i koden (sök på `// ----------`): renderer/scene, performance, walls with openings, floors, lamps, furniture builders (`CAT`), labels, room list, camera, Firestore, phase 2 (katalog/fästning/mått/mätverktyg), walk mode, doors, sun, evening, phase 1 UI, loop, rendering.
 
@@ -53,7 +53,7 @@ Svara och skriv UI-texter på **svenska**. Henrik vill ha korta, sakliga svar me
 - `NeutralToneMapping`, sRGB, PMREM av `RoomEnvironment` som `scene.environment`. `scene.environmentIntensity` styrs av solen.
 - Ljuset använder fysiska enheter. Gamla intensiteter är multiplicerade med π: sol `s*2.6π`, hemi `(.06+.3*day)π`, lampor `int*.7*π*2.8`.
 - Ek (`mat.oak`) samplas i **världskoordinater** via `worldMapped()` (`onBeforeCompile`). Plankorna är 10 cm breda och ligger längs modellens x-axel: `uWS = (1/.60, 1/4.0)`, ovansidan använder `vWP.zx`.
-- Kvalitet `QUAL = {hog, normal, lag}`. Hög ger GTAO via EffectComposer, där GTAO:s normalpass döljer `colorWrite:false`-, transparenta och Basic-material och respekterar klippningen. Valet sparas i `lgh35-quality`.
+- Kvalitet `QUAL = {hog, normal, lag}`. Hög ger GTAO via EffectComposer, där GTAO:s normalpass (patchad via `_overrideVisibility` + `_visibilityCache`, privata sedan r18x) döljer `colorWrite:false`-, transparenta och Basic-material och respekterar klippningen. Valet sparas i `lgh35-quality`.
 
 ### Möbler och data
 
@@ -95,7 +95,7 @@ furn   tri 27966  sx 34296.72  sy 61657.95 sz 125267.49
 - Köket: överskåpen finns i två versioner (`UPPERS.now` 90 cm luckor, överkant 2,35; `UPPERS.plan` 100 cm, överkant 2,45), egna undergrupper i `fixed` som inte slås ihop och växlas i `applyKitchen`.
 - Vardagsrummet: `tvOled65` (Sony BRAVIA 6 65", 1446 × 835 × 45 mm, `y` = underkant, standard 0,85 m) och `sideboardTeak` (sideboarden utan TV). Bytet ligger i `tools/qa/fixtures/tv65.json`.
 - Klädkammaren: skalet (hatthyllor + övre stänger) ligger i `fixed`. Innehållet är två katalogtyper, `klkIdag` (foto 2026-11-16) och `klkForslag` (förslaget från `klk-forslag.html`), placerade i x 6.66, z 3.815, så att en möbleringsvariant kan visa det ena eller det andra. `seed.json` har `klk-idag`. Deras kollisionsytor för gå runt-läget ligger i `g.userData.cb`.
-- Klart: Fas 0 (prestanda), Fas 1 (gränssnitt med flikar, inspektör, solreglage och mobilpanel), Fas 2 (möbleringsverktyg), Fas 3 (grafik r170), rendering i webbläsaren och 10 cm parkett.
+- Klart: Fas 0 (prestanda), Fas 1 (gränssnitt med flikar, inspektör, solreglage och mobilpanel), Fas 2 (möbleringsverktyg), Fas 3 (grafik r170, uppgraderad till r187), rendering i webbläsaren och 10 cm parkett.
 - Renderingen är bara provad med mjukvarugrafik (≈8 s per omgång). Den behöver verifieras och kalibreras på riktigt grafikkort: exponering, portalernas styrka `2.2*d*k` och env-styrkan `.1+1.1*d`.
 - **Fas 4 – nya funktioner** (förslag): parkettriktning per rum, flera val samtidigt och gruppflytt, egna möbler och mått, bättre möbelmodeller, delningslänk eller skrivskyddad vy.
 - **Fas 5 – teknik:** dela upp koden i moduler (granska strict mode först), rendering på begäran i stället för varje bildruta, bygg- och testpipeline.

@@ -299,8 +299,9 @@ body.ro .edit-only{display:none!important}
 <script defer src="firebase-config.js"></script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js","three-gpu-pathtracer":"https://cdn.jsdelivr.net/npm/three-gpu-pathtracer@0.0.23/build/index.module.js"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.18/build/index.module.js","three-gpu-pathtracer":"https://cdn.jsdelivr.net/npm/three-gpu-pathtracer@0.0.28/build/index.module.js"}}</script>
 <script type="module">
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -327,7 +328,7 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
 const QUAL={hog:{pr:2,ao:true,sm:2048},normal:{pr:1.5,ao:false,sm:2048},lag:{pr:1,ao:false,sm:1024}};
 let quality=(matchMedia('(pointer:coarse)').matches||innerWidth<760)?'normal':'hog';try{const q=localStorage.getItem('lgh35-quality');if(QUAL[q])quality=q;}catch(e){}
 renderer.setPixelRatio(Math.min(devicePixelRatio,QUAL[quality].pr));
-renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate=false;
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFShadowMap; renderer.shadowMap.autoUpdate=false;
 renderer.localClippingEnabled=true;
 renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=1.0;
 view.prepend(renderer.domElement);
@@ -1574,7 +1575,7 @@ let composer=null,gtao=null;
 function setupAO(){if(composer||!window.MODERN)return;composer=new MODERN.EffectComposer(renderer);composer.addPass(new MODERN.RenderPass(scene,camera));
   gtao=new MODERN.GTAOPass(scene,camera,view.clientWidth,view.clientHeight);gtao.updateGtaoMaterial({radius:.35,distanceExponent:1.4,thickness:1,scale:1.2});gtao.blendIntensity=.9;
   gtao.normalMaterial.clippingPlanes=C;   // respect the wall-height cut
-  const ov=gtao.overrideVisibility.bind(gtao);gtao.overrideVisibility=function(){ov();this.scene.traverse(o=>{const m=o.material;if(m&&!Array.isArray(m)&&(m.colorWrite===false||m.transparent||m.isMeshBasicMaterial))o.visible=false;});};
+  const ov=gtao._overrideVisibility.bind(gtao);gtao._overrideVisibility=function(){ov();const c=this._visibilityCache;this.scene.traverse(o=>{const m=o.material;if(o.visible&&m&&!Array.isArray(m)&&(m.colorWrite===false||m.transparent||m.isMeshBasicMaterial)){o.visible=false;c.push(o);}});};   // r187: private method, restore only resets objects in _visibilityCache
   composer.addPass(gtao);composer.addPass(new MODERN.OutputPass());composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(view.clientWidth,view.clientHeight);}
 function setQuality(q){if(!QUAL[q])return;quality=q;adp.n=0;adp.sum=0;try{localStorage.setItem('lgh35-quality',q);}catch(e){}const Q=QUAL[q];
   renderer.setPixelRatio(Math.min(devicePixelRatio,Q.pr));if(sun.shadow.mapSize.x!==Q.sm){sun.shadow.mapSize.set(Q.sm,Q.sm);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}}
