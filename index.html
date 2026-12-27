@@ -797,27 +797,30 @@ function klkForslag(g){const {W,D}=KLK,{K,rnd,pick}=klkKit(g,7);
 // proposal B (2026-12-27): hanging only along the back wall, shelves on both side walls. Back: existing rod at 1.89, long coats
 // over the safe (x < .5), double hanging beside it (lower rod 1.0). Side walls: 30 cm shelves from the door wall to D-.62, on
 // väggskenor (left 2 x 200 cm from a 60 cm bärlist; right 2 x 60 cm below the hatches + 2 x 60 cm above them).
+// Shelves as bought at Jula: sides 60 x 30 (right lower ones cut to 20 cm), right upper 90 x 30, back 120 x 40 carrying the lower rod.
 // Right-wall shelves below the hatches are 20 cm deep, flush with the door frame.
 function klkHyllor(g){const {W,D}=KLK,{K,rnd,pick}=klkKit(g,5),RL=0xdedfdc,SD=.30,Z1=D-.62;
   const BK=[0x9a9a9a,0xcbb894,0xa9d3da,0xf4f4f4];
   const fold=(x0,x1,y,z0,z1,n)=>{for(let i=0;i<n;i++)K(x0+rnd()*.01,x1-rnd()*.01,y+i*.035,y+i*.035+.033,z0,z1,pick());};
   // back wall: coats over the safe, shirts above + kids below beside it
   for(let x=.05;x<.48;x+=.075){const L=1.05+rnd()*.12;K(x-.02,x+.02,1.88-L,1.88,D-.53,D-.03,pick());}
-  K(.5,W-.03,.99,1.015,D-.29,D-.265,mat.steel);
+  // lower rod hangs under a 120 x 40 cm shelf (on the back-wall rails, 1.12 m) in two ceiling-type rod holders (Hard Head 016402)
+  K(.52,1.72,1.12,1.136,D-.40,D-.013,mat.white);for(const x of[.89,1.46])K(x-.01,x+.01,1.075,1.12,D-.37,D-.013,RL);
+  for(const x of[.62,1.62]){K(x-.03,x+.03,1.11,1.12,D-.307,D-.247,mat.steel);K(x-.007,x+.007,1.025,1.11,D-.284,D-.270,mat.steel);K(x-.016,x+.016,.982,1.025,D-.293,D-.261,mat.steel);}
+  K(.54,1.70,.99,1.015,D-.29,D-.265,mat.steel);
   for(let x=.55;x<W-.05;x+=.07){const L=.55+rnd()*.1;K(x-.02,x+.02,1.88-L,1.88,D-.53,D-.03,pick());}
   for(let x=.55;x<W-.05;x+=.075){const L=.45+rnd()*.12;K(x-.02,x+.02,.98-L,.98,D-.53,D-.03,pick());}
   K(.29,1.49,2.52,2.55,D-.015,D,RL);for(const x of[.32,.89,1.46])K(x-.0125,x+.0125,.52,2.52,D-.013,D,RL);
-  for(const x of[.89,1.46])K(x-.01,x+.01,.985,1.03,D-.29,D-.013,RL);
   // left wall: shelves at .55/.90/1.25/1.60 below the existing hat shelf (2.0)
   K(W-.015,W,2.52,2.55,.06,.66,RL);for(const z of[.12,.6])K(W-.013,W,.52,2.52,z-.0125,z+.0125,RL);
-  for(const y of[.55,.9,1.25,1.6]){K(W-SD,W-.013,y,y+.022,.02,Z1,mat.white);
-    const yy=y+.022;fold(W-.28,W-.03,yy,.04,.3,4+Math.floor(rnd()*3));K(W-.28,W-.03,yy,yy+.2,.36,Z1-.02,BK[Math.floor(rnd()*4)]);}
+  for(const y of[.55,.9,1.25,1.6]){K(W-SD,W-.013,y,y+.022,.06,.66,mat.white);
+    const yy=y+.022;fold(W-.28,W-.03,yy,.08,.32,4+Math.floor(rnd()*3));K(W-.28,W-.03,yy,yy+.2,.38,.64,BK[Math.floor(rnd()*4)]);}
   K(W-.3,W-.03,0,.12,.05,.3,0x2d2d2d);K(W-.3,W-.03,0,.12,.36,.62,0xb08850);
   // right wall: two shelves below the hatches (.55/.90) and two above (2.08/2.345)
   for(const z of[.12,.6])K(0,.013,.3,.9,z-.0125,z+.0125,RL);
   // 20 cm deep, at .38/.68 so that what stands on them stays below the light switch (.92-1.0): the door opening starts 20 cm from this wall (measured 2026-12-27), so they keep the full door width free
-  for(const y of[.38,.68]){K(.013,.2,y,y+.022,.02,Z1,mat.white);const yy=y+.022;
-    K(.025,.185,yy,yy+.2,.04,.34,BK[Math.floor(rnd()*4)]);fold(.025,.185,yy,.4,Z1-.02,3+Math.floor(rnd()*3));}
+  for(const y of[.38,.68]){K(.013,.2,y,y+.022,.06,.66,mat.white);const yy=y+.022;
+    K(.025,.185,yy,yy+.2,.08,.34,BK[Math.floor(rnd()*4)]);fold(.025,.185,yy,.4,.64,3+Math.floor(rnd()*3));}
   K(0,.015,2.52,2.55,.18,.78,RL);for(const z of[.21,.75])K(0,.013,1.92,2.52,z-.0125,z+.0125,RL);
   for(const y of[2.08,2.345])K(0,SD,y,y+.025,0,D-.43,mat.white);
   for(const y of[2.105,2.37])for(const z of[.04,.5])K(.03,.27,y,y+(y<2.2?.2:.18),z,z+.4,BK[Math.floor(rnd()*4)]);
