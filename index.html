@@ -769,11 +769,11 @@ function klkForslag(g){const {W,D}=KLK,{K,rnd,pick}=klkKit(g,7);
   for(let z=.06;z<D-.58;z+=.07){const L=.55+rnd()*.1;K(W-.5,W-.06,1.88-L,1.88,z-.018,z+.018,pick());}
   for(let z=.06;z<D-.58;z+=.075){const L=.5+rnd()*.1;K(W-.5,W-.06,.98-L,.98,z-.018,z+.018,pick());}
   for(const y of[2.08,2.345])K(0,.3,y,y+.025,0,D-.43,mat.white);
-  // wall rails (Jula Hard Head style: horizontal bärlist under the ceiling, vertical väggskenor hung from it, 200 cm)
+  // wall rails (Jula Hard Head style: horizontal bärlist under the ceiling at 2.65 m, vertical väggskenor hung from it, 200 cm)
   const RL=0xdedfdc;
-  K(.29,1.49,2.45,2.48,D-.015,D,RL);for(const x of[.32,.89,1.46])K(x-.0125,x+.0125,.45,2.45,D-.013,D,RL);            // back wall: 3 x 200 cm
-  K(W-.015,W,2.45,2.48,.1,.86,RL);for(const z of[.16,.8]){K(W-.013,W,.45,2.45,z-.0125,z+.0125,RL);K(W-.30,W-.013,.985,1.03,z-.01,z+.01,RL);} // left wall: 2 x 200 cm + rod holders
-  K(0,.015,2.45,2.48,0,D-.43,RL);for(const z of[.03,D-.47])K(0,.013,2.06,2.45,z-.0125,z+.0125,RL);                // right wall: short (cut) rails above the hatches
+  K(.29,1.49,2.65,2.68,D-.015,D,RL);for(const x of[.32,.89,1.46])K(x-.0125,x+.0125,.65,2.65,D-.013,D,RL);            // back wall: 3 x 200 cm
+  K(W-.015,W,2.65,2.68,.1,.86,RL);for(const z of[.16,.8]){K(W-.013,W,.65,2.65,z-.0125,z+.0125,RL);K(W-.30,W-.013,.985,1.03,z-.01,z+.01,RL);} // left wall: 2 x 200 cm + rod holders
+  K(0,.015,2.65,2.68,0,D-.43,RL);for(const z of[.03,D-.47])K(0,.013,2.05,2.65,z-.0125,z+.0125,RL);                // right wall: 2 x 60 cm rails above the hatches (2.05-2.65)
   const BK=[0x9a9a9a,0xcbb894,0xa9d3da];
   for(const y of[2.105,2.37])for(const z of[.04,.5])K(.03,.27,y,y+(y<2.2?.2:.22),z,z+.4,BK[Math.floor(rnd()*3)]);
   K(.04,.28,0,.3,.1,.45,0x333333);K(.08,.2,.3,.85,.38,.42,0x555555);
