@@ -41,7 +41,7 @@ li b{font-weight:600}
     <a href="./">← Lägenheten</a>
     <h1>Klädkammaren</h1>
   </div>
-  <span class="dim">1,78 × 1,39 m · dörr ~75 cm</span>
+  <span class="dim">1,73 × 1,32 m · dörr ~75 cm</span>
 </header>
 
 <div class="stage">
@@ -57,8 +57,8 @@ li b{font-weight:600}
 <p class="note">Dra för att vrida, nyp eller scrolla för att zooma.</p>
 
 <ul id="list">
-  <li><b>Dubbel barnstång</b> längs vänster vägg, på ca 1,0 och 1,9 m. Hängytan går från ca 2,6 till 3,5 löpmeter, och barnen når den nedre själva.</li>
-  <li><b>Långa plagg längs bakväggen</b>: overaller och vuxenrockar, hela 1,78 m.</li>
+  <li><b>Dubbel barnstång</b> längs vänster vägg, på ca 1,0 och 1,9 m. Hängytan går från ca 2,5 till 3,3 löpmeter, och barnen når den nedre själva.</li>
+  <li><b>Långa plagg längs bakväggen</b>: overaller och vuxenrockar, hela 1,73 m.</li>
   <li><b>Väggskenor</b> (t.ex. Jula Hard Head): bärlister under taket på ca 2,65 m. Bakväggen får en bärlist på 120 cm med 3 skenor × 200 cm (ca 57 cm c/c). Vänster vägg får en bärlist på 60 cm med 2 skenor × 200 cm (ca 54 cm c/c) och hållare för den nedre barnstången. De hänger ner till ca 0,65 m. Höger vägg får en bärlist på 60 cm med 2 skenor × 60 cm (2,05–2,65 m), med 25 cm luft ovanför luckorna. Hyllplanen sticker ut ca 20 cm utanför konsolerna.</li>
 <li><b>Två hyllplan på höger vägg, ovanför internetcentralen och elcentralen</b>, 30 cm djupa, på ca 2,08 och 2,35 m. Det övre ligger i linje med överhyllan längs bakväggen. Väggen under ska vara fri, så att luckorna går att öppna. Dammsugaren och en kasse står på golvet.</li>
   <li><b>Extra överhylla på ca 2,35 m</b>, så att lådor och ramar inte behöver staplas. Kräver att takhöjden räcker.</li>
@@ -69,7 +69,7 @@ li b{font-weight:600}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const W=1.78,D=1.39,HW=2.7,NEW=0xafa9ec,OLD=0xf4f3ef;
+const W=1.73,D=1.32,HW=2.7,NEW=0xafa9ec,OLD=0xf4f3ef;
 const cv=document.getElementById('c');
 const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
 r.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -103,11 +103,11 @@ const MINT=0x9fcfca,CARD=0xc59a63,DARK=0x23272d,YEL=0xe5c22e;
 G=base;
 box(0,W,-0.02,0,0,D,0xc9a97c);
 box(W,W+.03,0,HW,0,D,0xf2f0ea,.3);box(-.03,0,0,HW,0,D,0xf2f0ea,.3);box(-.03,W+.03,0,HW,D,D+.03,0xf2f0ea,.3);
-box(-.03,.23,0,HW,-.03,0,0xf2f0ea,.18);box(.98,W+.03,0,HW,-.03,0,0xf2f0ea,.18);box(.23,.98,2.05,HW,-.03,0,0xf2f0ea,.18);
+box(-.03,.205,0,HW,-.03,0,0xf2f0ea,.18);box(.955,W+.03,0,HW,-.03,0,0xf2f0ea,.18);box(.205,.955,2.1,HW,-.03,0,0xf2f0ea,.18);
 box(0,W,1.99,2.02,D-.43,D,OLD);box(W-.43,W,1.99,2.02,0,D-.43,OLD);
 rod('x',0,W,1.9,D-.28,0xcfcfcf);rod('z',0,D-.55,1.9,W-.28,0xcfcfcf);
 /* right wall: internet central by the door (45 x 60, bottom 1.20 m) and fuse cabinet towards the back (40 x 50), measured 2026-12-27 */
-const NET={z0:.05,z1:.50,y0:1.20,y1:1.80},EL={z0:.53,z1:.93,y0:1.30,y1:1.80};
+const NET={z0:.02,z1:.47,y0:1.20,y1:1.80},EL={z0:.48,z1:.88,y0:1.30,y1:1.80};
 box(0,.035,NET.y0,NET.y1,NET.z0,NET.z1,0xf7f7f5);for(const y of[NET.y1-.03,NET.y0+.018])box(.035,.037,y,y+.01,NET.z0+.03,NET.z1-.03,0x3a3d3d);box(.035,.048,NET.y0+.29,NET.y0+.32,NET.z0+.025,NET.z0+.055,0xb8bcbd);
 box(0,.025,EL.y0,EL.y1,EL.z0,EL.z1,0xf7f7f5);box(.025,.032,EL.y0+.05,EL.y1-.05,EL.z0+.045,EL.z1-.045,0xe2e4e3);
 
@@ -138,7 +138,7 @@ for(let z=.06;z<D-.58;z+=.075){const L=.5+rnd()*.1;box(W-.5,W-.06,.98-L,.98,z-.0
 for(const y of[2.08,2.345])box(0,.3,y,y+.025,0,D-.43,NEW);
 /* wall rails: bärlist under the ceiling, 200 cm väggskenor hung from it; short cut rails on the right wall above the hatches */
 box(.29,1.49,2.65,2.68,D-.015,D,0x8f8bb8);for(const x of[.32,.89,1.46])box(x-.0125,x+.0125,.65,2.65,D-.013,D,0x8f8bb8);
-box(W-.015,W,2.65,2.68,.2,.8,0x8f8bb8);for(const z of[.23,.77]){box(W-.013,W,.65,2.65,z-.0125,z+.0125,0x8f8bb8);box(W-.30,W-.013,.985,1.03,z-.01,z+.01,0x8f8bb8);}
+box(W-.015,W,2.65,2.68,.18,.78,0x8f8bb8);for(const z of[.21,.75]){box(W-.013,W,.65,2.65,z-.0125,z+.0125,0x8f8bb8);box(W-.30,W-.013,.985,1.03,z-.01,z+.01,0x8f8bb8);}
 box(0,.015,2.65,2.68,.18,.78,0x8f8bb8);for(const z of[.21,.75])box(0,.013,2.05,2.65,z-.0125,z+.0125,0x8f8bb8);
 const BK=[0x9a9a9a,0xcbb894,0xa9d3da];
 for(const y of[2.105,2.37])for(const z of[.04,.5])box(.03,.27,y,y+(y<2.2?.2:.22),z,z+.4,BK[Math.floor(rnd()*3)]);

@@ -485,6 +485,10 @@ box(3.085,3.115,0,2.05,1.45,2.0,mat.leaf,walls);                    // slid-open
 wallRun('x',5.72,7.55,3.02,3.12,[{a:6.0,b:6.75,type:'door',hinge:'a',side:-1,open:80,closed:1}]); // walk-in closet
 wallRun('x',5.67,7.55,4.51,4.61);
 wallRun('z',3.78,4.51,7.55,7.65);
+// walk-in closet measured 2026-12-27: 1.73 x 1.32 m inside (the plan gives 1.78 x 1.39). Linings on all four walls keep
+// the closet centre (furniture items stay valid) and leave the neighbouring rooms unchanged.
+wallBox(5.77,5.795,0,H,3.12,4.51);wallBox(7.525,7.55,0,H,3.12,4.51);wallBox(5.795,7.525,0,H,4.475,4.51);
+wallBox(5.795,6.0,0,H,3.12,3.155);wallBox(6.75,7.525,0,H,3.12,3.155);wallBox(6.0,6.75,2.1,H,3.12,3.155);
 wallRun('z',3.02,10.02,5.67,5.77,[{a:4.65,b:5.45,type:'door',hinge:'a',side:1,open:85},{a:6.85,b:7.65,type:'door',hinge:'a',side:1,open:85}]);
 wallRun('x',5.77,9.78,6.45,6.62);
 
@@ -507,7 +511,7 @@ const rooms=[
  {id:'bad',name:'Badrum',r:[[0,3.115,0,1.9]],floor:'tile',lab:[1.2,1.25],eye:[2.95,1.75],look:[0.2,0.2],col:'#c7cbcc'},
  {id:'wc',name:'WC',r:[[3.23,5.06,0,1.9]],floor:'tile',lab:[4.4,1.2],eye:[4.85,1.75],look:[3.35,0.2],col:'#b5babb'},
  {id:'hall',name:'Hall',r:[[5.72,7.55,0.84,3.02]],floor:'oak',lab:[6.5,1.7],eye:[6.4,2.95],look:[6.5,0.85],col:'#e0c8a6'},
- {id:'klk',name:'Klädkammare',r:[[5.77,7.55,3.12,4.51]],floor:'oak',lab:[6.75,3.75],eye:[6.35,3.2],look:[7.4,4.45],col:'#a8835e'},
+ {id:'klk',name:'Klädkammare',r:[[5.795,7.525,3.155,4.475]],floor:'oak',lab:[6.75,3.75],eye:[6.35,3.2],look:[7.4,4.45],col:'#a8835e'},
  {id:'balk',name:'Balkong',r:[[-1.35,1.26,5.46,9.06],[-1.35,-0.3,-0.25,5.46]],floor:'deck',lab:[0.0,7.0],eye:[-1.1,8.8],look:[0.6,4.0],col:'#8a7a66',outside:1}
 ];
 for(const rm of rooms){ rm.area=rm.r.reduce((s,q)=>s+(q[1]-q[0])*(q[3]-q[2]),0);
@@ -723,13 +727,13 @@ box(9.66,9.76,.15,.65,5.02,6.28,mat.white); box(9.6,9.78,.85,.88,4.92,6.38,mat.w
 box(9.66,9.76,.15,.75,8.35,9.85,mat.white); box(9.6,9.78,.85,.88,7.6,9.25,mat.white);
 box(5.77,6.37,0,2.2,8.2,10.0,mat.white); for(const z of[8.8,9.4]) box(6.37,6.38,.05,2.15,z-.004,z+.004,mat.counter);
 box(7.546,7.55,.015,H,0.84,3.02,mat.pink,walls,false);                         // pink hall wall (photo)
-// Walk-in closet (1.78 x 1.39 m). Local frame: x from the right wall seen from the door (5.77), z from the door wall (3.12).
+// Walk-in closet (1.73 x 1.32 m, measured). Local frame: x from the right wall seen from the door (5.795), z from the door wall (3.155).
 // The shell (hat shelves + upper rods) is fixed; the contents are two catalogue pieces, 'klkIdag' (photo 2026-11-16) and
 // 'klkForslag' (proposal), so a furnishing variant can show either one.
-const KLK={X:5.77,Z:3.12,W:1.78,D:1.39};
-// right wall: internet central (net, 45 x 60 cm, by the door, bottom 1.20 m) and fuse cabinet (el, 40 x 50 cm, towards the back),
+const KLK={X:5.795,Z:3.155,W:1.73,D:1.32};
+// right wall: internet central (net, 45 x 60 cm, ~2 cm from the door wall, bottom 1.20 m) and fuse cabinet (el, 40 x 50 cm, towards the back),
 // measured 2026-12-27; el's height and both distances along the wall are estimated from the photo
-const KLK_LUCKOR={net:{z0:.05,z1:.50,y0:1.20,y1:1.80},el:{z0:.53,z1:.93,y0:1.30,y1:1.80}};
+const KLK_LUCKOR={net:{z0:.02,z1:.47,y0:1.20,y1:1.80},el:{z0:.48,z1:.88,y0:1.30,y1:1.80}};
 {const {X,Z,W,D}=KLK,K=(x0,x1,y0,y1,z0,z1,m)=>box(X+x0,X+x1,y0,y1,Z+z0,Z+z1,m);
  K(0,W,1.99,2.02,D-.43,D,mat.white);K(W-.43,W,1.99,2.02,0,D-.43,mat.white);
  K(0,W,1.89,1.915,D-.29,D-.265,mat.steel);K(W-.29,W-.265,1.89,1.915,0,D-.55,mat.steel);
@@ -773,7 +777,7 @@ function klkForslag(g){const {W,D}=KLK,{K,rnd,pick}=klkKit(g,7);
   // wall rails (Jula Hard Head style: horizontal bärlist under the ceiling at 2.65 m, vertical väggskenor hung from it, 200 cm)
   const RL=0xdedfdc;
   K(.29,1.49,2.65,2.68,D-.015,D,RL);for(const x of[.32,.89,1.46])K(x-.0125,x+.0125,.65,2.65,D-.013,D,RL);            // back wall: 3 x 200 cm
-  K(W-.015,W,2.65,2.68,.2,.8,RL);for(const z of[.23,.77]){K(W-.013,W,.65,2.65,z-.0125,z+.0125,RL);K(W-.30,W-.013,.985,1.03,z-.01,z+.01,RL);} // left wall: 60 cm bärlist, 2 x 200 cm + rod holders
+  K(W-.015,W,2.65,2.68,.18,.78,RL);for(const z of[.21,.75]){K(W-.013,W,.65,2.65,z-.0125,z+.0125,RL);K(W-.30,W-.013,.985,1.03,z-.01,z+.01,RL);} // left wall: 60 cm bärlist, 2 x 200 cm + rod holders
   K(0,.015,2.65,2.68,.18,.78,RL);for(const z of[.21,.75])K(0,.013,2.05,2.65,z-.0125,z+.0125,RL);                // right wall: 2 x 60 cm rails above the hatches (2.05-2.65)
   const BK=[0x9a9a9a,0xcbb894,0xa9d3da];
   for(const y of[2.105,2.37])for(const z of[.04,.5])K(.03,.27,y,y+(y<2.2?.2:.22),z,z+.4,BK[Math.floor(rnd()*3)]);
@@ -1109,7 +1113,7 @@ const CAT={
   plant:{name:'Växt',w:.4,d:.4,m:mat.plant,b:plant},
   lamp:{name:'Golvlampa',w:.35,d:.35,m:mat.linen,b:lamp}
 };Object.assign(CAT,ART_CAT);
-Object.assign(CAT,{klkIdag:{name:'Klädkammare – idag',w:1.78,d:1.39,m:mat.white,b:klkIdag},klkForslag:{name:'Klädkammare – förslag',w:1.78,d:1.39,m:mat.white,b:klkForslag}});
+Object.assign(CAT,{klkIdag:{name:'Klädkammare – idag',w:1.73,d:1.32,m:mat.white,b:klkIdag},klkForslag:{name:'Klädkammare – förslag',w:1.73,d:1.32,m:mat.white,b:klkForslag}});
 
 
 walls.traverse(o=>{o.receiveShadow=true;});
