@@ -730,13 +730,17 @@ box(7.546,7.55,.015,H,0.84,3.02,mat.pink,walls,false);                         /
 // Walk-in closet (1.73 x 1.32 m, measured). Local frame: x from the right wall seen from the door (5.795), z from the door wall (3.155).
 // The shell (hat shelves + upper rods) is fixed; the contents are two catalogue pieces, 'klkIdag' (photo 2026-11-16) and
 // 'klkForslag' (proposal), so a furnishing variant can show either one.
-const KLK={X:5.795,Z:3.155,W:1.73,D:1.32};
+const KLK={X:5.795,Z:3.155,W:1.73,D:1.32},D_KLK=KLK.D;
 // right wall: internet central (net, 45 x 60 cm, ~2 cm from the door wall, bottom 1.20 m) and fuse cabinet (el, 40 x 50 cm, towards the back),
 // measured 2026-12-27; el's height and both distances along the wall are estimated from the photo
+const KLK_SAFE={x0:.01,x1:.46,z0:D_KLK-.57,z1:D_KLK-.02,h:.6},KLK_SAFE_MAT=M(0x6e6a5d,{roughness:.55,metalness:.3});
 const KLK_LUCKOR={net:{z0:.02,z1:.47,y0:1.20,y1:1.80},el:{z0:.48,z1:.88,y0:1.30,y1:1.80}};
 {const {X,Z,W,D}=KLK,K=(x0,x1,y0,y1,z0,z1,m)=>box(X+x0,X+x1,y0,y1,Z+z0,Z+z1,m);
  K(0,W,1.99,2.02,D-.43,D,mat.white);K(W-.43,W,1.99,2.02,0,D-.43,mat.white);
- K(0,W,1.89,1.915,D-.29,D-.265,mat.steel);K(W-.29,W-.265,1.89,1.915,0,D-.55,mat.steel);
+ K(0,W,1.89,1.915,D-.29,D-.265,mat.steel);
+ // safe (Jöli, photo 2026-12-27), cannot be moved: back corner of the right wall, door facing the closet door. Size estimated.
+ const SF=KLK_SAFE;K(SF.x0,SF.x1,0,SF.h,SF.z0,SF.z1,KLK_SAFE_MAT);K(SF.x0+.04,SF.x1-.04,.05,SF.h-.06,SF.z0-.006,SF.z0,KLK_SAFE_MAT);
+ K(SF.x0+.1,SF.x0+.115,.22,.34,SF.z0-.03,SF.z0-.006,mat.steel);K(SF.x1-.05,SF.x1-.03,.12,.18,SF.z0-.02,SF.z0,mat.steel);K(SF.x1-.05,SF.x1-.03,.42,.48,SF.z0-.02,SF.z0,mat.steel);
  // right wall (x=0, photo 2026-12-27): internet central near the door and the fuse cabinet towards the back.
  const {net:NET,el:EL}=KLK_LUCKOR;
  K(0,.035,NET.y0,NET.y1,NET.z0,NET.z1,mat.white);for(const y of[NET.y1-.03,NET.y0+.018])K(.035,.037,y,y+.01,NET.z0+.03,NET.z1-.03,mat.counter);
@@ -754,9 +758,9 @@ function klkIdag(g){const {W,D}=KLK,{K,C,S,rnd,pick}=klkKit(g,11);
   for(let x=.05;x<W-.05;x+=.075){const L=.85+rnd()*.3;K(x-.02,x+.02,1.88-L,1.88,D-.53,D-.03,pick());}
   for(let z=.06;z<D-.58;z+=.065){const L=.6+rnd()*.25;K(W-.5,W-.06,1.88-L,1.88,z-.018,z+.018,pick());}
   K(.12,.66,0,.75,.15,.6,0x2051b8);K(.3,.5,.75,.88,.25,.45,0xe5c22e);
-  K(0,.42,0,.6,.62,1.0,0xc8372d);K(.05,.35,.6,.82,.65,.95,0xe5c22e);K(.02,.05,0,.48,.5,1.0,mat.white);K(.06,.09,0,.45,.52,.98,mat.white);
+  K(.08,.38,.6,.82,D-.5,D-.2,0xe5c22e);K(W-.29,W-.265,1.89,1.915,0,D-.55,mat.steel);K(.02,.05,0,.48,.5,1.0,mat.white);K(.06,.09,0,.45,.52,.98,mat.white);
   for(const [x,z] of[[.5,.85],[.56,.9],[.62,.86]])C(x,z,.028,0,1.6,0xc59a63);
-  S(.28,.94,.8,.12,0xe58aa0);S(.12,.7,1.02,.07,0xe8642a);
+  S(.24,.94,D-.35,.12,0xe58aa0);S(.12,.7,1.02,.07,0xe8642a);
   K(.72,1.04,0,.28,.22,.52,0x23272d);K(.86,.89,.28,.95,.44,.47,0x23272d);K(.7,1.0,.05,.09,.55,.85,0x23272d);
   K(1.0,1.5,0,.4,.05,.45,0xd9d6e2);K(1.15,1.72,0,.35,.45,.85,0x8d9296);K(.6,1.1,0,.45,.88,1.3,0x23272d);K(.62,1.0,0,.25,.58,.86,KLK_CL[0]);K(1.1,1.7,0,.3,.88,1.3,KLK_CL[5]);
   for(let i=0;i<3;i++)K(.03,.4,2.02+i*.22,2.23+i*.22,D-.42,D-.05,mat.mint);
@@ -768,6 +772,7 @@ function klkIdag(g){const {W,D}=KLK,{K,C,S,rnd,pick}=klkKit(g,11);
 // proposal (klk-forslag.html): double rod for the kids on the left wall, long coats along the back, two short shelves on the right wall
 // above the internet central and fuse cabinet (2.08 and 2.345 m, the upper one in line with the extra top shelf along the back at 2.35 m)
 function klkForslag(g){const {W,D}=KLK,{K,rnd,pick}=klkKit(g,7);
+  K(W-.29,W-.265,1.89,1.915,0,D-.55,mat.steel);
   K(0,W,2.34,2.37,D-.43,D,mat.white);
   K(W-.29,W-.265,.99,1.015,0,D-.55,mat.steel);
   for(let x=.05;x<W-.05;x+=.075){const L=.9+rnd()*.25;K(x-.02,x+.02,1.88-L,1.88,D-.53,D-.03,pick());}
@@ -784,6 +789,35 @@ function klkForslag(g){const {W,D}=KLK,{K,rnd,pick}=klkKit(g,7);
   K(.04,.28,0,.3,.1,.45,0x333333);K(.08,.2,.3,.85,.38,.42,0x555555);
   for(let i=0;i<3;i++){const x=.3+i*.45;K(x,x+.38,2.02,2.3,D-.42,D-.04,0xa9d3da);}
   for(let i=0;i<4;i++)K(.05+i*.42,.43+i*.42,2.37,2.6,D-.42,D-.06,i%2?0xf4f4f4:0xdfe8ea);
+  K(W-.42,W-.05,2.02,2.24,.1,.5,0xf4f4f4);K(W-.42,W-.05,2.02,2.2,.55,.85,0x4f5a3c);}
+
+// proposal B (2026-12-27): hanging only along the back wall, shelves on both side walls. Back: existing rod at 1.89, long coats
+// over the safe (x < .5), double hanging beside it (lower rod 1.0). Side walls: 30 cm shelves from the door wall to D-.62, on
+// väggskenor (left 2 x 200 cm from a 60 cm bärlist; right 2 x 60 cm below the hatches + 2 x 60 cm above them).
+function klkHyllor(g){const {W,D}=KLK,{K,rnd,pick}=klkKit(g,5),RL=0xdedfdc,SD=.30,Z1=D-.62;
+  const BK=[0x9a9a9a,0xcbb894,0xa9d3da,0xf4f4f4];
+  const fold=(x0,x1,y,z0,z1,n)=>{for(let i=0;i<n;i++)K(x0+rnd()*.01,x1-rnd()*.01,y+i*.035,y+i*.035+.033,z0,z1,pick());};
+  // back wall: coats over the safe, shirts above + kids below beside it
+  for(let x=.05;x<.48;x+=.075){const L=1.05+rnd()*.12;K(x-.02,x+.02,1.88-L,1.88,D-.53,D-.03,pick());}
+  K(.5,W-.03,.99,1.015,D-.29,D-.265,mat.steel);
+  for(let x=.55;x<W-.05;x+=.07){const L=.55+rnd()*.1;K(x-.02,x+.02,1.88-L,1.88,D-.53,D-.03,pick());}
+  for(let x=.55;x<W-.05;x+=.075){const L=.45+rnd()*.12;K(x-.02,x+.02,.98-L,.98,D-.53,D-.03,pick());}
+  K(.29,1.49,2.52,2.55,D-.015,D,RL);for(const x of[.32,.89,1.46])K(x-.0125,x+.0125,.52,2.52,D-.013,D,RL);
+  for(const x of[.89,1.46])K(x-.01,x+.01,.985,1.03,D-.29,D-.013,RL);
+  // left wall: shelves at .55/.90/1.25/1.60 below the existing hat shelf (2.0)
+  K(W-.015,W,2.52,2.55,.06,.66,RL);for(const z of[.12,.6])K(W-.013,W,.52,2.52,z-.0125,z+.0125,RL);
+  for(const y of[.55,.9,1.25,1.6]){K(W-SD,W-.013,y,y+.022,.02,Z1,mat.white);
+    const yy=y+.022;fold(W-.28,W-.03,yy,.04,.3,4+Math.floor(rnd()*3));K(W-.28,W-.03,yy,yy+.2,.36,Z1-.02,BK[Math.floor(rnd()*4)]);}
+  K(W-.3,W-.03,0,.12,.05,.3,0x2d2d2d);K(W-.3,W-.03,0,.12,.36,.62,0xb08850);
+  // right wall: two shelves below the hatches (.55/.90) and two above (2.08/2.345)
+  for(const z of[.12,.6])K(0,.013,.45,1.05,z-.0125,z+.0125,RL);
+  for(const y of[.55,.9]){K(.013,SD,y,y+.022,.02,Z1,mat.white);const yy=y+.022;
+    K(.03,.28,yy,yy+.24,.04,.34,BK[Math.floor(rnd()*4)]);fold(.03,.28,yy,.4,Z1-.02,3+Math.floor(rnd()*3));}
+  K(0,.015,2.52,2.55,.18,.78,RL);for(const z of[.21,.75])K(0,.013,1.92,2.52,z-.0125,z+.0125,RL);
+  for(const y of[2.08,2.345])K(0,SD,y,y+.025,0,D-.43,mat.white);
+  for(const y of[2.105,2.37])for(const z of[.04,.5])K(.03,.27,y,y+(y<2.2?.2:.18),z,z+.4,BK[Math.floor(rnd()*4)]);
+  K(.1,.38,.6,.72,D-.5,D-.15,0xcbb894);
+  for(let i=0;i<3;i++){const x=.3+i*.45;K(x,x+.38,2.02,2.3,D-.42,D-.04,0xa9d3da);}
   K(W-.42,W-.05,2.02,2.24,.1,.5,0xf4f4f4);K(W-.42,W-.05,2.02,2.2,.55,.85,0x4f5a3c);}
 
 // ---------- movable furniture: builders (local frame: width along x, depth along z, front faces +z) ----------
@@ -1113,7 +1147,7 @@ const CAT={
   plant:{name:'Växt',w:.4,d:.4,m:mat.plant,b:plant},
   lamp:{name:'Golvlampa',w:.35,d:.35,m:mat.linen,b:lamp}
 };Object.assign(CAT,ART_CAT);
-Object.assign(CAT,{klkIdag:{name:'Klädkammare – idag',w:1.73,d:1.32,m:mat.white,b:klkIdag},klkForslag:{name:'Klädkammare – förslag',w:1.73,d:1.32,m:mat.white,b:klkForslag}});
+Object.assign(CAT,{klkIdag:{name:'Klädkammare – idag',w:1.73,d:1.32,m:mat.white,b:klkIdag},klkForslag:{name:'Klädkammare – förslag',w:1.73,d:1.32,m:mat.white,b:klkForslag},klkHyllor:{name:'Klädkammare – hyllor på sidorna',w:1.73,d:1.32,m:mat.white,b:klkHyllor}});
 
 
 walls.traverse(o=>{o.receiveShadow=true;});
@@ -1311,7 +1345,7 @@ const CATS=[['Soffor & fåtöljer','landskrona landskronaR landskronaL sofa armc
   ['Bord','tableTeak table coffee coffeeBirch sideTableMarble pedestalTable desk'],
   ['Stolar, pallar & bänkar','chair spindlechair kitchenbench tripptrapp deskChair stool roundStool stepStool bench lowBench hallBench storageBench'],
   ['Sängar','bed bunkBed crib nightstand nightstandLegs bedsideCube'],
-  ['Klädkammare','klkIdag klkForslag'],
+  ['Klädkammare','klkIdag klkForslag klkHyllor'],
   ['Förvaring','wardrobe dresser chestPine retroDresser chestTv shelf greyShelf stringShelf stringShelfBlack ivar pixelCabinet recordCabinet sideboardTv sideboardTeak tvbench shoeCabinet shoeRack coatRack storageBox toyStorage'],
   ['Belysning','lamp uplight pendant bumling flowerpot pleatLamp mushroomLamp callaLamp shadeLamp clampLamp'],
   ['Balkong','outdoorSofa outdoorChair outdoorTable raisedPlanter storagePile foldedChairs'],
