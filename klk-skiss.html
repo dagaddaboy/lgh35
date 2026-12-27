@@ -108,7 +108,7 @@ function plan(p){const X=x=>W-x,Y=z=>D-z;let s='';
  for(const [z0,z1] of[[NET.z0,NET.z1],[EL.z0,EL.z1]])s+=`<path d="M${W-.5} ${Y(z0)}V${Y(z1)}" stroke="${css('line')}" stroke-width="3"/>`;
  s+=T(W+4,Y(45),'luckor',{s:6,a:'start'});
  s+=dimH(0,W,-6,'173')+dimV(-6,0,D,'132');
- s+=T(W/2,D/2-4,p.key==='A'?'gång 123':'gång 123',{s:7,f:css('mute')});
+ s+=T(W/2,D/2-4,p.key==='A'?'gång 123':'gång 113',{s:7,f:css('mute')});
  return `<svg viewBox="-16 -16 ${W+44} ${D+30}">${hatch}${s}</svg>`;}
 
 function elev(items,len,ceilL,ceilR,mirror,extra){const H=265,Y=y=>H-y,X=a=>mirror?len-a:a;let s='';

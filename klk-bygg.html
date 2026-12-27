@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klädkammare – byggsida</title>
+<meta name="claude:search" content="Byggsida för att inreda en liten klädkammare, 1,73 × 1,32 m, med väggskenor och hyllor. Steg för steg med ritning av varje vägg, mått från väggar och golv, fästelement och en inköpslista att bocka av. Svartvita ritningar med betongfärgade hyllor och ett gult kassaskåp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#eceae4);--mute:light-dark(#6b6b66,#a3a29b);--con:light-dark(#d8d8d4,#4a4a46);--line:light-dark(#111,#eceae4);--yel:#ffe600;--hat:light-dark(#9a9a94,#8a8984)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
+h1{font-weight:500;font-size:clamp(32px,6vw,48px);line-height:1.05;margin:8px 0 6px}
+h2{font-weight:500;font-size:24px;line-height:1.15;margin:40px 0 4px}
+p{margin:0 0 10px;max-width:70ch}
+.lead{color:var(--mute);margin-bottom:18px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px 28px;margin-top:12px}
+figure{margin:0}
+figcaption{font-weight:700;font-size:18px;margin-bottom:4px}
+figcaption span{font-weight:400;color:var(--mute);font-size:15px}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif}
+.note{font-size:14px;color:var(--mute);margin-top:6px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:14px 0 0}
+.key i{display:inline-block;width:22px;height:12px;vertical-align:-1px;margin-right:6px;border:1.5px solid var(--line)}
+.rows{display:grid;gap:14px;margin-top:12px;max-width:820px}
+.row b{display:block;font-weight:500;margin-bottom:4px}
+.bar{display:grid;grid-template-columns:28px minmax(0,1fr) 92px;align-items:center;gap:8px;font-size:15px;margin:3px 0}
+.bar div{height:18px;background:var(--con);border:1.5px solid var(--line)}
+.bar .b{background:var(--yel);border-color:#111}
+.bar span:last-child{text-align:end;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th,td{text-align:start;padding:7px 8px 7px 0;border-bottom:1px solid var(--con);vertical-align:top}
+td.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:var(--mute)}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px 28px}
+@media(max-width:600px){table{font-size:13px}}
+
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline}
+.prog{font-size:15px;color:var(--mute)}
+.pbar{height:10px;background:var(--con);margin:6px 0 4px;max-width:520px}
+.pbar div{height:100%;background:var(--yel);width:0;transition:width .2s}
+@media (prefers-reduced-motion:reduce){.pbar div{transition:none}}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px 28px;padding:22px 0;border-top:1.5px solid var(--line)}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}}
+.step h2{margin:0 0 6px}
+.step figure{max-width:420px}
+ul.chk{list-style:none;margin:8px 0 0;padding:0}
+ul.chk li{margin:0}
+ul.chk label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;min-height:44px;cursor:pointer;border-bottom:1px solid var(--con)}
+ul.chk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#111}
+ul.chk input:checked+span{color:var(--mute);text-decoration:line-through}
+ul.chk small{display:block;color:var(--mute);font-size:14px}
+.qty{font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto;padding-left:10px;color:var(--mute);font-size:15px}
+.warn{background:var(--yel);color:#111;padding:10px 12px;font-size:15px;margin:10px 0 0}
+button.reset{font:inherit;font-size:15px;min-height:44px;padding:0 16px;background:none;color:var(--ink);border:1.5px solid var(--line);cursor:pointer;margin-top:14px}
+button.reset:focus-visible,ul.chk input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><h1>Klädkammare – byggsida</h1></div>
+<p class="lead">Förslag B: hängning på bakväggen, hyllor på sidorna. Mått i cm. Avstånd mäts från närmaste vägg och från golvet; »dörrväggen« är väggen med dörren.</p>
+<div class="prog" id="prog">0 av 0 klart</div><div class="pbar"><div id="pbar"></div></div>
+<div class="pair" style="max-width:560px"><figure></figure></div>
+<div id="steps"></div>
+<button class="reset" id="reset" type="button">Börja om (avbocka allt)</button>
+</main>
+<script>
+{
+const W=173,D=132;
+const SAFE={x0:1,x1:46,z0:75,z1:130,h:60},NET={z0:2,z1:47,y0:120,y1:180},EL={z0:48,z1:88,y0:130,y1:180},SW={z0:20.5,z1:28.5,y0:92,y1:100};
+const B={plan:[['c',3,50,D-53,D-3],['c',52,W-3,D-53,D-3],['hi',52,172,D-40,D],['hi',0,W,D-40,D],['s',W-40,W,6,66],['s',0,20,6,66],['hi',0,30,0,90],['hi',0,W,D-43,D]],
+  back:[['s',0,W,234,237,'hylla 234'],['c',3,50,78,188,'rockar'],['c',52,W-2,125,188,'skjortor'],['s',52,172,112,113.6,'hylla 120×40'],['r2',54,170,100,'stång 100'],['c',52,W-2,45,98,'barn'],['h',62],['h',162]],
+  left:[['s',6,66,55,57.2,'55'],['s',6,66,90,92.2,'90'],['s',6,66,125,127.2,'125'],['s',6,66,160,162.2,'160'],['bl',6,66],['rl',12,54,254],['rl',60,54,254]],
+  rightHi:[['s',0,90,208,210.5,'208'],['s',0,90,234.5,237,'234,5'],['bl',18,78,262],['rl',21,199,259],['rl',75,199,259]],
+  rightLo:[['s',6,66,38,40.2,'38 (20 djup)'],['s',6,66,68,70.2,'68 (20 djup)'],['rl',12,30,90],['rl',60,30,90]]};
+const css=v=>`var(--${v})`;
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||7}" text-anchor="${o.a||'middle'}"${o.w?` font-weight="${o.w}"`:''}${o.f?` fill="${o.f}"`:''}>${t}</text>`;
+const R=(x,y,w,h,f,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="${o.st||css('line')}" stroke-width="${o.sw||.8}"${o.d?' stroke-dasharray="3 2"':''}/>`;
+const hatch='<defs><pattern id="hv" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0V3" stroke="currentColor" stroke-width=".55"/></pattern><pattern id="hh" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0H3" stroke="currentColor" stroke-width=".55"/></pattern></defs>';
+const dimH=(x0,x1,y,t)=>`<path d="M${x0} ${y}H${x1}M${x0} ${y-2}V${y+2}M${x1} ${y-2}V${y+2}" stroke="${css('mute')}" stroke-width=".5"/>`+T((x0+x1)/2,y-2,t,{s:6,f:css('mute')});
+const dimV=(x,y0,y1,t)=>`<path d="M${x} ${y0}V${y1}M${x-2} ${y0}H${x+2}M${x-2} ${y1}H${x+2}" stroke="${css('mute')}" stroke-width=".5"/><text x="${x-2}" y="${(y0+y1)/2}" font-size="6" text-anchor="middle" fill="${css('mute')}" transform="rotate(-90 ${x-2} ${(y0+y1)/2})">${t}</text>`;
+
+function plan(p){const X=x=>W-x,Y=z=>D-z;let s='';
+ // floor + walls
+ s+=R(0,0,W,D,'none',{sw:2.4});
+ s+=`<rect x="${X(95.5)}" y="${D-1.5}" width="75" height="3" fill="${css('bg')}"/>`+T(X(58),D+9,'dörr 75',{s:6.5});
+ for(const it of p.plan){const [k,x0,x1,z0,z1]=it;const x=X(x1),y=Y(z1),w=x1-x0,h=z1-z0;
+  if(k==='c')s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#hv)" stroke="none" style="color:var(--line)"/>`;
+  if(k==='s')s+=R(x,y,w,h,css('con'));
+  if(k==='hi')s+=R(x,y,w,h,'none',{d:1,st:css('hat'),sw:.7});}
+ s+=R(X(SAFE.x1),Y(SAFE.z1),SAFE.x1-SAFE.x0,SAFE.z1-SAFE.z0,'var(--yel)',{st:'#111'})+T(X(23.5),Y(102),'kassa-',{s:6,f:'#111'})+T(X(23.5),Y(102)+7,'skåp',{s:6,f:'#111'});
+ // hatches on the right wall (thick marks)
+ for(const [z0,z1] of[[NET.z0,NET.z1],[EL.z0,EL.z1]])s+=`<path d="M${W-.5} ${Y(z0)}V${Y(z1)}" stroke="${css('line')}" stroke-width="3"/>`;
+ s+=T(W+4,Y(45),'luckor',{s:6,a:'start'});
+ s+=dimH(0,W,-6,'173')+dimV(-6,0,D,'132');
+ s+=T(W/2,D/2-4,p.key==='A'?'gång 123':'gång 113',{s:7,f:css('mute')});
+ return `<svg viewBox="-16 -16 ${W+44} ${D+30}">${hatch}${s}</svg>`;}
+
+function elev(items,len,ceilL,ceilR,mirror,extra){const H=265,Y=y=>H-y,X=a=>mirror?len-a:a;let s='';
+ s+=`<path d="M0 ${Y(0)}H${len}" stroke="${css('line')}" stroke-width="2.4"/><path d="M0 ${Y(0)}V${Y(ceilL)}L${len} ${Y(ceilR)}V${Y(0)}" fill="none" stroke="${css('line')}" stroke-width="1.6"/>`;
+ s+=extra||'';
+ for(const it of items){const k=it[0];
+  if(k==='s'){const [,a0,a1,y0,y1,t]=it;const x=Math.min(X(a0),X(a1));s+=R(x,Y(y1),Math.abs(a1-a0),y1-y0,css('con'),{sw:.6});if(t)s+=T(x+Math.abs(a1-a0)/2,Y(y1)-2.5,t,{s:6.5});}
+  if(k==='c'){const [,a0,a1,y0,y1,t]=it;const x=Math.min(X(a0),X(a1));s+=`<rect x="${x}" y="${Y(y1)}" width="${Math.abs(a1-a0)}" height="${y1-y0}" fill="url(#hv)" style="color:var(--line)" opacity=".55"/>`;if(t)s+=`<rect x="${x+Math.abs(a1-a0)/2-22}" y="${Y((y0+y1)/2)-6}" width="44" height="9" fill="${css('bg')}"/>`+T(x+Math.abs(a1-a0)/2,Y((y0+y1)/2)+1,t,{s:6.5});}
+  if(k==='r'||k==='r2'){const [,a0,a1,y,t]=it;s+=`<path d="M${X(a0)} ${Y(y)}H${X(a1)}" stroke="${css('line')}" stroke-width="2"/>`;if(t)s+=T((X(a0)+X(a1))/2,Y(y)+8,t,{s:6.5});}
+  if(k==='h'){const [,a]=it;s+=`<path d="M${X(a)} ${Y(111)}V${Y(100)}" stroke="${css('line')}" stroke-width="1.4"/>`;}
+  if(k==='bl'){const [,a0,a1,top=257]=it;s+=R(Math.min(X(a0),X(a1)),Y(top),Math.abs(a1-a0),3,css('hat'),{sw:.4});}
+  if(k==='rl'){const [,a,y0,y1]=it;s+=`<path d="M${X(a)} ${Y(y0)}V${Y(y1)}" stroke="${css('hat')}" stroke-width="1.4"/>`;}}
+ s+=dimH(0,len,Y(0)+10,String(len));
+ return `<svg viewBox="-14 -6 ${len+28} ${H+22}">${hatch}${s}</svg>`;}
+
+const backFixed=()=>R(W-SAFE.x1,265-SAFE.h,SAFE.x1-SAFE.x0,SAFE.h,'var(--yel)',{st:'#111'})+T(W-23.5,265-28,'kassaskåp',{s:6,f:'#111'})
+ +R(0,265-202,W,3,css('con'),{sw:.6})+T(W/2,265-204.5,'hatthylla 200',{s:6.5})
+ +`<path d="M0 ${265-189}H${W}" stroke="${css('line')}" stroke-width="2"/>`+T(14,265-191,'stång 189',{s:6.5,a:'start'})
+ +R(W-149,265-257,120,3,css('hat'),{sw:.4})+[32,89,146].map(x=>`<path d="M${W-x} ${265-(x<50?194:54)}V${265-254}" stroke="${css('hat')}" stroke-width="1.4"/>`).join('');
+const leftFixed=()=>R(0,265-202,D-43,3,css('con'),{sw:.6})+T((D-43)/2,265-204.5,'hatthylla 200',{s:6.5});
+const rightFixed=()=>{const X=z=>D-z,Y=y=>265-y;return R(X(NET.z1),Y(NET.y1),NET.z1-NET.z0,NET.y1-NET.y0,'none',{sw:.9})+T(X((NET.z0+NET.z1)/2),Y(150),'internet',{s:6})+T(X((NET.z0+NET.z1)/2),Y(150)+7,'45×60',{s:6})
+ +R(X(EL.z1),Y(EL.y1),EL.z1-EL.z0,EL.y1-EL.y0,'none',{sw:.9})+T(X((EL.z0+EL.z1)/2),Y(155),'el',{s:6})+T(X((EL.z0+EL.z1)/2),Y(155)+7,'40×50',{s:6})
+ +R(X(SW.z1),Y(SW.y1),8,8,css('bg'),{sw:.8})+T(X(24.5)-7,Y(96)+2,'brytare',{s:5.5,a:'end'})
+ +R(X(SAFE.z1),Y(SAFE.h),SAFE.z1-SAFE.z0,SAFE.h,'var(--yel)',{st:'#111'})+T(X(102.5),Y(30),'kassaskåp',{s:6,f:'#111'});};
+
+
+const P={B:{key:'B'}};
+document.querySelector('main figure').innerHTML=plan({key:'B',plan:B.plan});
+const STEPS=[
+ {t:'Förberedelse',d:null,items:[
+  ['f1','Köp allt i inköpslistan längst ner'],
+  ['f2','Mät takhöjden vid vänster och höger vägg','Modellen räknar med 2,58 och 2,63 m.'],
+  ['f3','Kolla gipsens tjocklek','1 lager (13 mm): ESSVE 4,2 × 25 räcker. 2 lager (26 mm): köp 4,2 × 38 eller 45.'],
+  ['f4','Leta stålreglarna med en magnet och markera dem','Oftast 45 eller 60 cm mellan reglarna.'],
+  ['f5','Kör kabeldetektorn på höger vägg','Runt internetcentralen, elcentralen och strömbrytaren (ca 1 m).'],
+  ['f6','Såga 2 hyllplan 60 × 30 till 20 cm djup','Till höger vägg under luckorna, så att dörren hålls fri.'],
+  ['f7','Mät bakväggen och kapa hyllplanet 180 × 40 till väggens bredd','Ca 173 cm.'],
+  ['f8','Kapa klädstången till ca 116 cm']]},
+ {t:'1. Bakväggen – bärlist och skenor',d:'back',items:[
+  ['b1','Bärlist 120 cm: överkant 2,57 m, från 29 till 149 cm från höger vägg','Vattenpass. Plåtskruv i takskenan där den når, annars i reglar eller Cobra-plugg.'],
+  ['b2','Skena 60 cm, 32 cm från höger vägg','Ovanför kassaskåpet, når ner till 1,94 m.'],
+  ['b3','Skenor 200 cm, 89 och 146 cm från höger vägg','Skruva även fast dem längre ner, i regel eller med Cobra-plugg.']]},
+ {t:'2. Bakväggen – hyllor och stång',d:'back',items:[
+  ['b4','3 konsoler 40 cm på 2,34 m (alla tre skenor) och hyllplanet 173 × 40'],
+  ['b5','2 konsoler 40 cm på 1,12 m (skenorna 89 och 146) och hyllplanet 120 × 40','Hyllan går från 52 cm från höger vägg ända till vänster vägg.'],
+  ['b6','Rörhållarna under hyllan 120 × 40: 28 cm från väggen, 62 och 162 cm från höger vägg','Korta träskruvar i hyllplanet.'],
+  ['b7','Lägg i klädstången (116 cm)','Hänger på ca 1,0 m.']]},
+ {t:'3. Vänster vägg',d:'left',items:[
+  ['l1','Bärlist 60 cm: överkant 2,57 m, från 6 till 66 cm från dörrväggen','Plåtskruv i takskenan.'],
+  ['l2','Skenor 200 cm, 12 och 60 cm från dörrväggen','Skruva fast längre ner i reglar eller med Cobra-plugg.'],
+  ['l3','8 konsoler 40 cm på 55, 90, 125 och 160 cm','Närmaste hack i skenan.'],
+  ['l4','4 hyllplan 60 × 40']]},
+ {t:'4. Höger vägg – ovanför luckorna',d:'rightHi',warn:'Delen närmast dörren är betong. Använd plastplugg och slagborr där, och kör kabeldetektorn först.',items:[
+  ['h1','Bärlist 60 cm: överkant 2,62 m, från 18 till 78 cm från dörrväggen','Plastplugg i betongen, plåtskruv i takskenan där det är gips.'],
+  ['h2','Skenor 60 cm, 21 och 75 cm från dörrväggen','Når ner till 1,99 m, 19 cm ovanför luckorna.'],
+  ['h3','4 konsoler 30 cm på 2,08 och 2,35 m och 2 hyllplan 90 × 30']]},
+ {t:'5. Höger vägg – under luckorna',d:'rightLo',warn:'Strömbrytaren sitter på 0,92–1,00 m. Borra inte rakt under den.',items:[
+  ['h4','Skenor 60 cm direkt i väggen, 12 och 60 cm från dörrväggen, 30–90 cm över golvet','Betong: plastplugg och skruv.'],
+  ['h5','4 konsoler 20 cm på 38 och 68 cm och 2 hyllplan 60 × 20'],
+  ['h6','Kontrollera att dörren går att öppna helt och att strömbrytaren nås']]},
+ {t:'Inköp',d:null,items:[
+  ['k1','Hyllplan 180 × 40','1 st · 199,00 kr'],['k2','Hyllplan 120 × 40','1 st · 129,00 kr'],['k3','Hyllplan 60 × 40','4 st · 279,60 kr'],
+  ['k4','Hyllplan 90 × 30','2 st · 159,80 kr'],['k5','Hyllplan 60 × 30 (sågas till 20 djup)','2 st · 99,80 kr'],
+  ['k6','Väggskena 200 cm','4 st · 319,60 kr'],['k7','Väggskena 60 cm','5 st'],['k8','Bärlist 120 cm','1 st · 79,90 kr'],['k9','Bärlist 60 cm','2 st · 98,00 kr'],
+  ['k10','Konsol 40 cm','13 st'],['k11','Konsol 30 cm','4 st'],['k12','Konsol 20 cm','4 st'],
+  ['k13','Rörhållare 2-pack (Hard Head 016402)','1 st · 79,90 kr'],['k14','Klädstång, samma diameter som rörhållarna','1 st, kapas till 116 cm'],
+  ['k15','Plåtskruv ESSVE 4,2 × 25 med borrspets','1 förp. (20 st)'],['k16','Gipsplugg Cobra TripleGrip 170VE','ca 25 st'],['k17','Plastplugg 6 mm + skruv 4–5 × 40 mm','ca 8 st'],
+  ['k18','Kända priser','summa 1 444,60 kr']]}
+];
+const draw={back:()=>elev(B.back,W,258,263,true,backFixed()),left:()=>elev(B.left,D,258,258,false,leftFixed()),
+ rightHi:()=>elev(B.rightHi,D,263,263,true,rightFixed()),rightLo:()=>elev(B.rightLo,D,263,263,true,rightFixed())};
+const cap={back:'Bakväggen, sedd från dörren',left:'Vänster vägg (dörrväggen till vänster)',rightHi:'Höger vägg (dörrväggen till höger)',rightLo:'Höger vägg (dörrväggen till höger)'};
+const ITEMS=STEPS.flatMap(s=>s.items.filter(i=>i[0]!=='k18'));
+document.getElementById('steps').innerHTML=STEPS.map(s=>`<section class="step"><div><h2>${s.t}</h2>${s.warn?`<p class="warn">${s.warn}</p>`:''}<ul class="chk">${s.items.map(([id,t,n])=>id==='k18'?`<li><label style="cursor:default"><span><b>${t}</b></span><span class="qty">${n}</span></label></li>`:`<li><label><input type="checkbox" id="${id}"><span>${s.t==='Inköp'?t:t}${n&&s.t!=='Inköp'?`<small>${n}</small>`:''}</span>${s.t==='Inköp'&&n?`<span class="qty">${n}</span>`:''}</label></li>`).join('')}</ul></div>${s.d?`<figure><figcaption><span>${cap[s.d]}</span></figcaption>${draw[s.d]()}</figure>`:'<div></div>'}</section>`).join('');
+let state={};
+const KEY='klk-bygg-v1';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}};
+const paint=()=>{let n=0;for(const [id] of ITEMS){const e=document.getElementById(id);e.checked=!!state[id];if(state[id])n++;}
+ document.getElementById('prog').textContent=n+' av '+ITEMS.length+' klart';document.getElementById('pbar').style.width=(n/ITEMS.length*100).toFixed(1)+'%';};
+const start=d=>{let ls=null;try{ls=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}state=Object.assign({},ls||{},(d&&d.state)||{});paint();};
+document.getElementById('steps').addEventListener('change',e=>{if(e.target.type!=='checkbox')return;state[e.target.id]=e.target.checked;save();paint();});
+let arm=0;document.getElementById('reset').addEventListener('click',e=>{const b=e.currentTarget;if(!arm){arm=setTimeout(()=>{arm=0;b.textContent='Börja om (avbocka allt)';},4000);b.textContent='Klicka igen för att avbocka allt';return;}
+ clearTimeout(arm);arm=0;b.textContent='Börja om (avbocka allt)';state={};save();paint();});
+window.claude?.hot?.snapshot(()=>({state}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
