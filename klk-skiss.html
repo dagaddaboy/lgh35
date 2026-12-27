@@ -65,9 +65,9 @@ th{font-weight:500;color:var(--mute)}
 <h2>Jämförelse</h2>
 <div class="rows" id="cmp"></div>
 
-<h2>Inköp (Jula, kända priser)</h2>
+<h2>Inköp (Jula)</h2>
 <div class="lists" id="buy"></div>
-<p class="note">Skenor och bärlister är gemensamma: 4 skenor × 200 cm (79,90 kr), bärlist 120 cm (79,90 kr) och 2 bärlister 60 cm (49 kr) = 497,50 kr. Dessutom skenor à 60 cm: 3 st i A, 5 st i B (en av dem på bakväggen ovanför kassaskåpet). Konsoler och klädstänger tillkommer.</p>
+<p class="note">Streck = pris okänt. Skruv och plugg tillkommer. Hatthyllorna och den övre stången på 189 cm finns redan.</p>
 </main>
 <script>
 {
@@ -82,7 +82,7 @@ const P={
   right:[['s',0,89,208,210.5,'208'],['s',0,89,234.5,237,'234,5'],['bl',18,78],['rl',21,192,252],['rl',75,192,252]],
   backRails:true},
  B:{name:'Förslag B',sub:'hängning bak, hyllor på sidorna',
-  plan:[['c',3,50,D-53,D-3],['c',52,W-3,D-53,D-3],['hi',52,172,D-40,D],['hi',0,W,D-40,D],['s',W-30,W,6,66],['s',0,20,6,66],['hi',0,30,0,90],['hi',0,W,D-43,D]],
+  plan:[['c',3,50,D-53,D-3],['c',52,W-3,D-53,D-3],['hi',52,172,D-40,D],['hi',0,W,D-40,D],['s',W-40,W,6,66],['s',0,20,6,66],['hi',0,30,0,90],['hi',0,W,D-43,D]],
   back:[['s',0,W,234,237,'hylla 234'],['c',3,50,78,188,'rockar'],['c',52,W-2,125,188,'skjortor'],['s',52,172,112,113.6,'hylla 120×40'],['r2',54,170,100,'stång 100'],['c',52,W-2,45,98,'barn'],['h',62],['h',162]],
   left:[['s',6,66,55,57.2,'55'],['s',6,66,90,92.2,'90'],['s',6,66,125,127.2,'125'],['s',6,66,160,162.2,'160'],['bl',6,66],['rl',12,52,252],['rl',60,52,252]],
   right:[['s',6,66,38,40.2,'38 (20 djup)'],['s',6,66,68,70.2,'68 (20 djup)'],['s',0,90,208,210.5,'208'],['s',0,90,234.5,237,'234,5'],['rl',12,30,90],['rl',60,30,90],['bl',18,78],['rl',21,192,252],['rl',75,192,252]],
@@ -141,12 +141,21 @@ document.getElementById('back').innerHTML=['A','B'].map(k=>fig(k,elev(P[k].back.
 document.getElementById('left').innerHTML=['A','B'].map(k=>fig(k,elev(P[k].left,D,258,258,false,leftFixed()))).join('');
 document.getElementById('right').innerHTML=['A','B'].map(k=>fig(k,elev(P[k].right,D,263,263,true,rightFixed()))).join('');
 
-const cmp=[['Hängyta, löpmeter',3.3,2.9,'m',4],['Hyllyta utöver hatthyllorna',1.2,2.2,'m²',2.5],['Fri gång mellan sidorna',1.23,1.23,'m',1.5]];
+const cmp=[['Hängyta, löpmeter',3.3,2.9,'m',4],['Hyllyta utöver hatthyllorna',1.2,2.4,'m²',2.5],['Fri gång mellan sidorna',1.23,1.13,'m',1.5]];
 document.getElementById('cmp').innerHTML=cmp.map(([t,a,b,u,mx])=>`<div class="row"><b>${t}</b>${[['A',a,''],['B',b,'b']].map(([n,v,c])=>`<div class="bar"><span>${n}</span><div class="${c}" style="width:${(v/mx*100).toFixed(1)}%"></div><span>${String(v).replace('.',',')} ${u}</span></div>`).join('')}</div>`).join('')
- +`<p class="note">A ger mer hängyta (stänger på vänster vägg). B ger mer hyllyta, använder väggen under luckorna och har inga döda hörn. Båda har två hyllplan över bakväggens stång (200 och 234 cm). Rockarna i B hänger över kassaskåpet.</p>`;
+ +`<p class="note">A ger mer hängyta (stänger på vänster vägg). B ger dubbelt så mycket hyllyta (40 cm djupa hyllor på vänster vägg), använder väggen under luckorna och har inga döda hörn. Båda har två hyllplan över bakväggens stång (200 och 234 cm). Rockarna i B hänger över kassaskåpet.</p>`;
 
-const buy={A:[['Hyllplan 90 × 30 (höger vägg, högt)',2,79.9],['Hyllplan 180 × 40, kapas till 173 (bakvägg, 234 cm)',1,199],['Klädstång + hållare för barnstången (vänster vägg)',1,null]],
- B:[['Hyllplan 60 × 30 (vänster vägg)',4,49.9],['Hyllplan 60 × 30, sågas till 20 djup (höger vägg, lågt)',2,49.9],['Hyllplan 90 × 30 (höger vägg, högt)',2,79.9],['Hyllplan 120 × 40 (bakvägg, bär stången)',1,129],['Hyllplan 180 × 40, kapas till 173 (bakvägg, 234 cm)',1,199],['Rörhållare 2-pack',1,79.9],['Teleskopisk klädstång 100–180',1,null]]};
+const buy={A:[['Hyllplan 180 × 40, kapas till 173 (bakvägg, 234 cm)',1,199],['Hyllplan 90 × 30 (höger vägg, högt)',2,79.9],
+  ['Väggskena 200 cm (bakvägg 2, vänster vägg 2)',4,79.9],['Väggskena 60 cm (bakvägg ovanför kassaskåpet 1, höger vägg 2)',3,null],
+  ['Bärlist 120 cm (bakvägg)',1,79.9],['Bärlist 60 cm (vänster och höger vägg)',2,49],
+  ['Konsol 40 cm (bakväggens övre hylla)',3,null],['Konsol 30 cm (höger vägg, högt)',4,null],
+  ['Klädstångshållare för skena (barnstången)',2,null],['Klädstång ca 77 cm (barnstången)',1,null]],
+ B:[['Hyllplan 180 × 40, kapas till 173 (bakvägg, 234 cm)',1,199],['Hyllplan 120 × 40 (bakvägg, bär stången)',1,129],['Hyllplan 60 × 40 (vänster vägg)',4,69.9],
+  ['Hyllplan 90 × 30 (höger vägg, högt)',2,79.9],['Hyllplan 60 × 30, sågas till 20 djup (höger vägg, lågt)',2,49.9],
+  ['Väggskena 200 cm (bakvägg 2, vänster vägg 2)',4,79.9],['Väggskena 60 cm (bakvägg ovanför kassaskåpet 1, höger vägg 4)',5,null],
+  ['Bärlist 120 cm (bakvägg)',1,79.9],['Bärlist 60 cm (vänster vägg och höger vägg högt)',2,49],
+  ['Konsol 40 cm (bakvägg 3 + 2, vänster vägg 8)',13,null],['Konsol 30 cm (höger vägg, högt)',4,null],['Konsol 20 cm (höger vägg, lågt)',4,null],
+  ['Rörhållare 2-pack (under hyllan 120 × 40)',1,79.9],['Teleskopisk klädstång 100–180',1,null]]};
 const kr=v=>v.toFixed(2).replace('.',',')+' kr';
 document.getElementById('buy').innerHTML=['A','B'].map(k=>{let sum=0;const rows=buy[k].map(([t,n,p])=>{if(p)sum+=n*p;return `<tr><td>${t}</td><td class="n">${n}</td><td class="n">${p?kr(n*p):'–'}</td></tr>`;}).join('');
  return `<div><b style="font-weight:700;font-size:18px">${P[k].name}</b><table><thead><tr><th>Del</th><th>St</th><th>Pris</th></tr></thead><tbody>${rows}<tr><td><b>Summa kända</b></td><td></td><td class="n"><b>${kr(sum)}</b></td></tr></tbody></table></div>`;}).join('');
