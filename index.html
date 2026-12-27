@@ -735,6 +735,8 @@ const KLK={X:5.795,Z:3.155,W:1.73,D:1.32},D_KLK=KLK.D;
 // measured 2026-12-27; el's height and both distances along the wall are estimated from the photo
 const KLK_SAFE={x0:.01,x1:.46,z0:D_KLK-.57,z1:D_KLK-.02,h:.6},KLK_SAFE_MAT=M(0x6e6a5d,{roughness:.55,metalness:.3});
 const KLK_LUCKOR={net:{z0:.02,z1:.47,y0:1.20,y1:1.80},el:{z0:.48,z1:.88,y0:1.30,y1:1.80}};
+// light switch 20 cm below the internet central (2026-12-27); placed under its centre, position along the wall estimated
+const KLK_BRYTARE={z0:.205,z1:.285,y0:.92,y1:1.0};
 {const {X,Z,W,D}=KLK,K=(x0,x1,y0,y1,z0,z1,m)=>box(X+x0,X+x1,y0,y1,Z+z0,Z+z1,m);
  K(0,W,1.99,2.02,D-.43,D,mat.white);K(W-.43,W,1.99,2.02,0,D-.43,mat.white);
  K(0,W,1.89,1.915,D-.29,D-.265,mat.steel);
@@ -745,6 +747,7 @@ const KLK_LUCKOR={net:{z0:.02,z1:.47,y0:1.20,y1:1.80},el:{z0:.48,z1:.88,y0:1.30,
  const {net:NET,el:EL}=KLK_LUCKOR;
  K(0,.035,NET.y0,NET.y1,NET.z0,NET.z1,mat.white);for(const y of[NET.y1-.03,NET.y0+.018])K(.035,.037,y,y+.01,NET.z0+.03,NET.z1-.03,mat.counter);
  K(.035,.048,NET.y0+.29,NET.y0+.32,NET.z0+.025,NET.z0+.055,mat.steel);
+ {const B=KLK_BRYTARE;K(0,.012,B.y0,B.y1,B.z0,B.z1,mat.white);K(.012,.018,B.y0+.015,B.y1-.015,B.z0+.015,B.z1-.015,mat.white);}
  K(0,.025,EL.y0,EL.y1,EL.z0,EL.z1,mat.white);K(.025,.032,EL.y0+.05,EL.y1-.05,EL.z0+.045,EL.z1-.045,mat.frame);}
 const klkMats={};const km=c=>klkMats[c]||(klkMats[c]=M(c,{roughness:.8}));
 const KLK_CL=[0xd98fb7,0xb08850,0xe3c33a,0x2d2d2d,0xd6a39a,0xa15fb5,0xe9e3d6,0x2f3b55,0x8a8a8a,0x6f7d5a];
@@ -811,9 +814,9 @@ function klkHyllor(g){const {W,D}=KLK,{K,rnd,pick}=klkKit(g,5),RL=0xdedfdc,SD=.3
     const yy=y+.022;fold(W-.28,W-.03,yy,.04,.3,4+Math.floor(rnd()*3));K(W-.28,W-.03,yy,yy+.2,.36,Z1-.02,BK[Math.floor(rnd()*4)]);}
   K(W-.3,W-.03,0,.12,.05,.3,0x2d2d2d);K(W-.3,W-.03,0,.12,.36,.62,0xb08850);
   // right wall: two shelves below the hatches (.55/.90) and two above (2.08/2.345)
-  for(const z of[.12,.6])K(0,.013,.45,1.05,z-.0125,z+.0125,RL);
-  // 20 cm deep: the door opening starts 20 cm from this wall (measured 2026-12-27), so they keep the full door width free
-  for(const y of[.55,.9]){K(.013,.2,y,y+.022,.02,Z1,mat.white);const yy=y+.022;
+  for(const z of[.12,.6])K(0,.013,.3,.9,z-.0125,z+.0125,RL);
+  // 20 cm deep, at .38/.68 so that what stands on them stays below the light switch (.92-1.0): the door opening starts 20 cm from this wall (measured 2026-12-27), so they keep the full door width free
+  for(const y of[.38,.68]){K(.013,.2,y,y+.022,.02,Z1,mat.white);const yy=y+.022;
     K(.025,.185,yy,yy+.2,.04,.34,BK[Math.floor(rnd()*4)]);fold(.025,.185,yy,.4,Z1-.02,3+Math.floor(rnd()*3));}
   K(0,.015,2.52,2.55,.18,.78,RL);for(const z of[.21,.75])K(0,.013,1.92,2.52,z-.0125,z+.0125,RL);
   for(const y of[2.08,2.345])K(0,SD,y,y+.025,0,D-.43,mat.white);
