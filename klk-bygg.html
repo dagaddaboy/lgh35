@@ -73,7 +73,7 @@ button.reset:focus-visible,ul.chk input:focus-visible{outline:3px solid var(--ye
 {
 const W=173,D=132;
 const SAFE={x0:1,x1:46,z0:75,z1:130,h:60},NET={z0:2,z1:47,y0:120,y1:180},EL={z0:48,z1:88,y0:130,y1:180},SW={z0:20.5,z1:28.5,y0:92,y1:100};
-const B={plan:[['c',3,50,D-53,D-3],['c',52,W-3,D-53,D-3],['hi',52,172,D-40,D],['hi',0,W,D-40,D],['s',W-40,W,6,66],['s',0,20,6,66],['hi',0,30,0,90],['hi',0,W,D-43,D]],
+const B={plan:[['c',3,50,D-53,D-3],['c',52,W-3,D-53,D-3],['hi',52,172,D-40,D],['hi',0,W,D-40,D],['s',W-40,W,6,66],['hi',0,30,0,90],['hi',0,W,D-43,D]],
   back:[['s',0,W,234,237,'hylla 234'],['c',3,50,78,188,'rockar'],['c',52,W-2,125,188,'skjortor'],['s',52,172,112,113.6,'hylla 120×40'],['r2',54,170,100,'stång 100'],['c',52,W-2,45,98,'barn'],['h',62],['h',162]],
   left:[['s',6,66,55,57.2,'55'],['s',6,66,90,92.2,'90'],['s',6,66,125,127.2,'125'],['s',6,66,160,162.2,'160'],['bl',6,66],['rl',12,54,254],['rl',60,54,254]],
   rightHi:[['s',0,90,208,210.5,'208'],['s',0,90,234.5,237,'234,5'],['bl',18,78,262],['rl',21,199,259],['rl',75,199,259]],
@@ -98,7 +98,7 @@ function plan(p){const X=x=>W-x,Y=z=>D-z;let s='';
  for(const [z0,z1] of[[NET.z0,NET.z1],[EL.z0,EL.z1]])s+=`<path d="M${W-.5} ${Y(z0)}V${Y(z1)}" stroke="${css('line')}" stroke-width="3"/>`;
  s+=T(W+4,Y(45),'luckor',{s:6,a:'start'});
  s+=dimH(0,W,-6,'173')+dimV(-6,0,D,'132');
- s+=T(W/2,D/2-4,p.key==='A'?'gång 123':'gång 113',{s:7,f:css('mute')});
+ s+=T(W/2,D/2-4,p.key==='A'?'gång 123':'gång 133',{s:7,f:css('mute')});
  return `<svg viewBox="-16 -16 ${W+44} ${D+30}">${hatch}${s}</svg>`;}
 
 function elev(items,len,ceilL,ceilR,mirror,extra){const H=265,Y=y=>H-y,X=a=>mirror?len-a:a;let s='';
