@@ -728,14 +728,15 @@ box(7.546,7.55,.015,H,0.84,3.02,mat.pink,walls,false);                         /
 // 'klkForslag' (proposal), so a furnishing variant can show either one.
 const KLK={X:5.77,Z:3.12,W:1.78,D:1.39};
 // fuse cabinet (el) and media hatch on the right wall, closet-local z (from the door wall) and y; measure and adjust
-const KLK_LUCKOR={el:{z0:.05,z1:.61,y0:1.25,y1:2.03},media:{z0:.65,z1:.94,y0:1.43,y1:2.01}};
+// el = 45 x 60 cm (measured 2026-12-27), close to the door wall; media hatch scaled from the photo; heights still estimated
+const KLK_LUCKOR={el:{z0:.05,z1:.50,y0:1.43,y1:2.03},media:{z0:.53,z1:.765,y0:1.57,y1:2.01}};
 {const {X,Z,W,D}=KLK,K=(x0,x1,y0,y1,z0,z1,m)=>box(X+x0,X+x1,y0,y1,Z+z0,Z+z1,m);
  K(0,W,1.99,2.02,D-.43,D,mat.white);K(W-.43,W,1.99,2.02,0,D-.43,mat.white);
  K(0,W,1.89,1.915,D-.29,D-.265,mat.steel);K(W-.29,W-.265,1.89,1.915,0,D-.55,mat.steel);
  // right wall (x=0, photo 2026-12-27): fuse cabinet near the door and the media/internet hatch towards the back. Sizes estimated from the photo.
  const {el,media}=KLK_LUCKOR;
  K(0,.035,el.y0,el.y1,el.z0,el.z1,mat.white);for(const y of[el.y1-.03,el.y0+.018])K(.035,.037,y,y+.01,el.z0+.03,el.z1-.03,mat.counter);
- K(.035,.048,el.y0+.38,el.y0+.41,el.z0+.025,el.z0+.055,mat.steel);
+ K(.035,.048,el.y0+.29,el.y0+.32,el.z0+.025,el.z0+.055,mat.steel);
  K(0,.025,media.y0,media.y1,media.z0,media.z1,mat.white);K(.025,.032,media.y0+.05,media.y1-.05,media.z0+.045,media.z1-.045,mat.frame);}
 const klkMats={};const km=c=>klkMats[c]||(klkMats[c]=M(c,{roughness:.8}));
 const KLK_CL=[0xd98fb7,0xb08850,0xe3c33a,0x2d2d2d,0xd6a39a,0xa15fb5,0xe9e3d6,0x2f3b55,0x8a8a8a,0x6f7d5a];
