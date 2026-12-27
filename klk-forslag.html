@@ -59,12 +59,12 @@ li b{font-weight:600}
 <ul id="list">
   <li><b>Dubbel barnstång</b> längs vänster vägg, på ca 1,0 och 1,9 m. Hängytan går från ca 2,6 till 3,5 löpmeter, och barnen når den nedre själva.</li>
   <li><b>Långa plagg längs bakväggen</b>: overaller och vuxenrockar, hela 1,78 m.</li>
-  <li><b>Väggskenor</b> (t.ex. Jula Hard Head): bärlister under taket på ca 2,65 m. Bakväggen får 3 skenor × 200 cm (ca 57 cm c/c) och vänster vägg 2 × 200 cm med hållare för den nedre barnstången. De hänger ner till ca 0,65 m. Höger vägg får 2 skenor × 60 cm (2,05–2,65 m) som slutar strax ovanför elcentralen.</li>
-<li><b>Två hyllplan på höger vägg, ovanför elcentralen och internetluckan</b>, 30 cm djupa, på ca 2,08 och 2,35 m. Det övre ligger i linje med överhyllan längs bakväggen. Väggen under ska vara fri, så att luckorna går att öppna. Dammsugaren och en kasse står på golvet.</li>
+  <li><b>Väggskenor</b> (t.ex. Jula Hard Head): bärlister under taket på ca 2,65 m. Bakväggen får 3 skenor × 200 cm (ca 57 cm c/c) och vänster vägg 2 × 200 cm med hållare för den nedre barnstången. De hänger ner till ca 0,65 m. Höger vägg får 2 skenor × 60 cm (2,05–2,65 m), med 25 cm luft ovanför luckorna.</li>
+<li><b>Två hyllplan på höger vägg, ovanför internetcentralen och elcentralen</b>, 30 cm djupa, på ca 2,08 och 2,35 m. Det övre ligger i linje med överhyllan längs bakväggen. Väggen under ska vara fri, så att luckorna går att öppna. Dammsugaren och en kasse står på golvet.</li>
   <li><b>Extra överhylla på ca 2,35 m</b>, så att lådor och ramar inte behöver staplas. Kräver att takhöjden räcker.</li>
   <li><b>Rensa först</b>: leksaker till barnrummet, urvuxna kläder i märkta lådor högst upp, pulkor på krokar under säsong.</li>
 </ul>
-<p class="note">Takhöjden (2,7 m enligt modellen) och luckornas mått är uppskattade. 60-skenorna på höger vägg kräver minst ca 2,68 m i tak och att elcentralens överkant ligger under 2,05 m. Elcentralen är 45 × 60 cm och sitter nära dörrväggen. Internetluckan (ca 24 × 44 cm) och luckornas höjd över golvet (överkant ca 2,03 m) är uppskattade, så mät dem innan hyllorna köps.</p>
+<p class="note">Takhöjden (2,7 m enligt modellen) och luckornas mått är uppskattade. 60-skenorna på höger vägg kräver minst ca 2,68 m i tak. Internetcentralen vid dörren är 45 × 60 cm med underkant 1,20 m. Elcentralen innanför är 40 × 50 cm. Dess höjd och luckornas avstånd längs väggen är uppskattade.</p>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -106,10 +106,10 @@ box(W,W+.03,0,HW,0,D,0xf2f0ea,.3);box(-.03,0,0,HW,0,D,0xf2f0ea,.3);box(-.03,W+.0
 box(-.03,.23,0,HW,-.03,0,0xf2f0ea,.18);box(.98,W+.03,0,HW,-.03,0,0xf2f0ea,.18);box(.23,.98,2.05,HW,-.03,0,0xf2f0ea,.18);
 box(0,W,1.99,2.02,D-.43,D,OLD);box(W-.43,W,1.99,2.02,0,D-.43,OLD);
 rod('x',0,W,1.9,D-.28,0xcfcfcf);rod('z',0,D-.55,1.9,W-.28,0xcfcfcf);
-/* right wall: fuse cabinet by the door and media/internet hatch (photo 2026-12-27, sizes estimated) */
-const EL={z0:.05,z1:.50,y0:1.43,y1:2.03},MED={z0:.53,z1:.765,y0:1.57,y1:2.01};
-box(0,.035,EL.y0,EL.y1,EL.z0,EL.z1,0xf7f7f5);for(const y of[EL.y1-.03,EL.y0+.018])box(.035,.037,y,y+.01,EL.z0+.03,EL.z1-.03,0x3a3d3d);box(.035,.048,EL.y0+.29,EL.y0+.32,EL.z0+.025,EL.z0+.055,0xb8bcbd);
-box(0,.025,MED.y0,MED.y1,MED.z0,MED.z1,0xf7f7f5);box(.025,.032,MED.y0+.05,MED.y1-.05,MED.z0+.045,MED.z1-.045,0xe2e4e3);
+/* right wall: internet central by the door (45 x 60, bottom 1.20 m) and fuse cabinet towards the back (40 x 50), measured 2026-12-27 */
+const NET={z0:.05,z1:.50,y0:1.20,y1:1.80},EL={z0:.53,z1:.93,y0:1.30,y1:1.80};
+box(0,.035,NET.y0,NET.y1,NET.z0,NET.z1,0xf7f7f5);for(const y of[NET.y1-.03,NET.y0+.018])box(.035,.037,y,y+.01,NET.z0+.03,NET.z1-.03,0x3a3d3d);box(.035,.048,NET.y0+.29,NET.y0+.32,NET.z0+.025,NET.z0+.055,0xb8bcbd);
+box(0,.025,EL.y0,EL.y1,EL.z0,EL.z1,0xf7f7f5);box(.025,.032,EL.y0+.05,EL.y1-.05,EL.z0+.045,EL.z1-.045,0xe2e4e3);
 
 /* today, from the photo */
 G=now;s=11;

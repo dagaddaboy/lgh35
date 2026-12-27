@@ -727,17 +727,17 @@ box(7.546,7.55,.015,H,0.84,3.02,mat.pink,walls,false);                         /
 // The shell (hat shelves + upper rods) is fixed; the contents are two catalogue pieces, 'klkIdag' (photo 2026-11-16) and
 // 'klkForslag' (proposal), so a furnishing variant can show either one.
 const KLK={X:5.77,Z:3.12,W:1.78,D:1.39};
-// fuse cabinet (el) and media hatch on the right wall, closet-local z (from the door wall) and y; measure and adjust
-// el = 45 x 60 cm (measured 2026-12-27), close to the door wall; media hatch scaled from the photo; heights still estimated
-const KLK_LUCKOR={el:{z0:.05,z1:.50,y0:1.43,y1:2.03},media:{z0:.53,z1:.765,y0:1.57,y1:2.01}};
+// right wall: internet central (net, 45 x 60 cm, by the door, bottom 1.20 m) and fuse cabinet (el, 40 x 50 cm, towards the back),
+// measured 2026-12-27; el's height and both distances along the wall are estimated from the photo
+const KLK_LUCKOR={net:{z0:.05,z1:.50,y0:1.20,y1:1.80},el:{z0:.53,z1:.93,y0:1.30,y1:1.80}};
 {const {X,Z,W,D}=KLK,K=(x0,x1,y0,y1,z0,z1,m)=>box(X+x0,X+x1,y0,y1,Z+z0,Z+z1,m);
  K(0,W,1.99,2.02,D-.43,D,mat.white);K(W-.43,W,1.99,2.02,0,D-.43,mat.white);
  K(0,W,1.89,1.915,D-.29,D-.265,mat.steel);K(W-.29,W-.265,1.89,1.915,0,D-.55,mat.steel);
- // right wall (x=0, photo 2026-12-27): fuse cabinet near the door and the media/internet hatch towards the back. Sizes estimated from the photo.
- const {el,media}=KLK_LUCKOR;
- K(0,.035,el.y0,el.y1,el.z0,el.z1,mat.white);for(const y of[el.y1-.03,el.y0+.018])K(.035,.037,y,y+.01,el.z0+.03,el.z1-.03,mat.counter);
- K(.035,.048,el.y0+.29,el.y0+.32,el.z0+.025,el.z0+.055,mat.steel);
- K(0,.025,media.y0,media.y1,media.z0,media.z1,mat.white);K(.025,.032,media.y0+.05,media.y1-.05,media.z0+.045,media.z1-.045,mat.frame);}
+ // right wall (x=0, photo 2026-12-27): internet central near the door and the fuse cabinet towards the back.
+ const {net:NET,el:EL}=KLK_LUCKOR;
+ K(0,.035,NET.y0,NET.y1,NET.z0,NET.z1,mat.white);for(const y of[NET.y1-.03,NET.y0+.018])K(.035,.037,y,y+.01,NET.z0+.03,NET.z1-.03,mat.counter);
+ K(.035,.048,NET.y0+.29,NET.y0+.32,NET.z0+.025,NET.z0+.055,mat.steel);
+ K(0,.025,EL.y0,EL.y1,EL.z0,EL.z1,mat.white);K(.025,.032,EL.y0+.05,EL.y1-.05,EL.z0+.045,EL.z1-.045,mat.frame);}
 const klkMats={};const km=c=>klkMats[c]||(klkMats[c]=M(c,{roughness:.8}));
 const KLK_CL=[0xd98fb7,0xb08850,0xe3c33a,0x2d2d2d,0xd6a39a,0xa15fb5,0xe9e3d6,0x2f3b55,0x8a8a8a,0x6f7d5a];
 // helper for the two builders: boxes in closet-local coordinates, centred on the item, collision footprints recorded for walk mode
@@ -762,7 +762,7 @@ function klkIdag(g){const {W,D}=KLK,{K,C,S,rnd,pick}=klkKit(g,11);
   K(1.32,W,2.02,2.36,D-.42,D-.02,0xc59a63);K(1.38,1.74,2.36,2.52,D-.4,D-.06,mat.white);
   K(W-.42,W-.05,2.02,2.46,.04,.48,0x1e1f21);K(W-.4,W-.1,2.02,2.14,.5,.76,0xe5c22e);K(W-.42,W-.05,2.14,2.3,.5,.86,0x6b4a2e);K(W-.42,W-.08,2.02,2.12,.78,.95,mat.mint);}
 // proposal (klk-forslag.html): double rod for the kids on the left wall, long coats along the back, two short shelves on the right wall
-// above the fuse cabinet and media hatch (2.08 and 2.345 m, the upper one in line with the extra top shelf along the back at 2.35 m)
+// above the internet central and fuse cabinet (2.08 and 2.345 m, the upper one in line with the extra top shelf along the back at 2.35 m)
 function klkForslag(g){const {W,D}=KLK,{K,rnd,pick}=klkKit(g,7);
   K(0,W,2.34,2.37,D-.43,D,mat.white);
   K(W-.29,W-.265,.99,1.015,0,D-.55,mat.steel);
