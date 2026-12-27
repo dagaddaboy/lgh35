@@ -727,9 +727,16 @@ box(7.546,7.55,.015,H,0.84,3.02,mat.pink,walls,false);                         /
 // The shell (hat shelves + upper rods) is fixed; the contents are two catalogue pieces, 'klkIdag' (photo 2026-11-16) and
 // 'klkForslag' (proposal), so a furnishing variant can show either one.
 const KLK={X:5.77,Z:3.12,W:1.78,D:1.39};
+// fuse cabinet (el) and media hatch on the right wall, closet-local z (from the door wall) and y; measure and adjust
+const KLK_LUCKOR={el:{z0:.05,z1:.61,y0:1.25,y1:2.03},media:{z0:.65,z1:.94,y0:1.43,y1:2.01}};
 {const {X,Z,W,D}=KLK,K=(x0,x1,y0,y1,z0,z1,m)=>box(X+x0,X+x1,y0,y1,Z+z0,Z+z1,m);
  K(0,W,1.99,2.02,D-.43,D,mat.white);K(W-.43,W,1.99,2.02,0,D-.43,mat.white);
- K(0,W,1.89,1.915,D-.29,D-.265,mat.steel);K(W-.29,W-.265,1.89,1.915,0,D-.55,mat.steel);}
+ K(0,W,1.89,1.915,D-.29,D-.265,mat.steel);K(W-.29,W-.265,1.89,1.915,0,D-.55,mat.steel);
+ // right wall (x=0, photo 2026-12-27): fuse cabinet near the door and the media/internet hatch towards the back. Sizes estimated from the photo.
+ const {el,media}=KLK_LUCKOR;
+ K(0,.035,el.y0,el.y1,el.z0,el.z1,mat.white);for(const y of[el.y1-.03,el.y0+.018])K(.035,.037,y,y+.01,el.z0+.03,el.z1-.03,mat.counter);
+ K(.035,.048,el.y0+.38,el.y0+.41,el.z0+.025,el.z0+.055,mat.steel);
+ K(0,.025,media.y0,media.y1,media.z0,media.z1,mat.white);K(.025,.032,media.y0+.05,media.y1-.05,media.z0+.045,media.z1-.045,mat.frame);}
 const klkMats={};const km=c=>klkMats[c]||(klkMats[c]=M(c,{roughness:.8}));
 const KLK_CL=[0xd98fb7,0xb08850,0xe3c33a,0x2d2d2d,0xd6a39a,0xa15fb5,0xe9e3d6,0x2f3b55,0x8a8a8a,0x6f7d5a];
 // helper for the two builders: boxes in closet-local coordinates, centred on the item, collision footprints recorded for walk mode
@@ -753,17 +760,18 @@ function klkIdag(g){const {W,D}=KLK,{K,C,S,rnd,pick}=klkKit(g,11);
   K(1.17,1.19,2.02,2.62,D-.4,D-.05,mat.frame);K(1.2,1.22,2.02,2.55,D-.38,D-.07,0x4a4038);K(1.23,1.25,2.02,2.48,D-.36,D-.09,0xc59a63);
   K(1.32,W,2.02,2.36,D-.42,D-.02,0xc59a63);K(1.38,1.74,2.36,2.52,D-.4,D-.06,mat.white);
   K(W-.42,W-.05,2.02,2.46,.04,.48,0x1e1f21);K(W-.4,W-.1,2.02,2.14,.5,.76,0xe5c22e);K(W-.42,W-.05,2.14,2.3,.5,.86,0x6b4a2e);K(W-.42,W-.08,2.02,2.12,.78,.95,mat.mint);}
-// proposal (klk-forslag.html): double rod for the kids on the left wall, long coats along the back, shelf on the right wall, extra top shelf at 2.35 m
+// proposal (klk-forslag.html): double rod for the kids on the left wall, long coats along the back, two short shelves on the right wall
+// above the fuse cabinet and media hatch (2.08 and 2.345 m, the upper one in line with the extra top shelf along the back at 2.35 m)
 function klkForslag(g){const {W,D}=KLK,{K,rnd,pick}=klkKit(g,7);
   K(0,W,2.34,2.37,D-.43,D,mat.white);
   K(W-.29,W-.265,.99,1.015,0,D-.55,mat.steel);
   for(let x=.05;x<W-.05;x+=.075){const L=.9+rnd()*.25;K(x-.02,x+.02,1.88-L,1.88,D-.53,D-.03,pick());}
   for(let z=.06;z<D-.58;z+=.07){const L=.55+rnd()*.1;K(W-.5,W-.06,1.88-L,1.88,z-.018,z+.018,pick());}
   for(let z=.06;z<D-.58;z+=.075){const L=.5+rnd()*.1;K(W-.5,W-.06,.98-L,.98,z-.018,z+.018,pick());}
-  for(const y of[.5,.875,1.25,1.625,2.0])K(0,.3,y,y+.025,0,D-.55,mat.white);
-  for(const z of[.1,D-.65])K(0,.012,.45,2.05,z-.012,z+.012,mat.steel);
+  for(const y of[2.08,2.345])K(0,.3,y,y+.025,0,D-.43,mat.white);
+  for(const z of[.03,D-.47])K(0,.012,2.07,2.37,z-.012,z+.012,mat.steel);
   const BK=[0x9a9a9a,0xcbb894,0xa9d3da];
-  for(const y of[.525,.9,1.275,1.65])for(const z of[.06,.45])K(.03,.27,y,y+.2,z,z+.32,BK[Math.floor(rnd()*3)]);
+  for(const y of[2.105,2.37])for(const z of[.04,.5])K(.03,.27,y,y+(y<2.2?.2:.22),z,z+.4,BK[Math.floor(rnd()*3)]);
   K(.04,.28,0,.3,.1,.45,0x333333);K(.08,.2,.3,.85,.38,.42,0x555555);
   for(let i=0;i<3;i++){const x=.3+i*.45;K(x,x+.38,2.02,2.3,D-.42,D-.04,0xa9d3da);}
   for(let i=0;i<4;i++)K(.05+i*.42,.43+i*.42,2.37,2.6,D-.42,D-.06,i%2?0xf4f4f4:0xdfe8ea);
