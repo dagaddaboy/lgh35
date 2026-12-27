@@ -59,7 +59,7 @@ li b{font-weight:600}
 <ul id="list">
   <li><b>Dubbel barnstång</b> längs vänster vägg, på ca 1,0 och 1,9 m. Hängytan går från ca 2,5 till 3,3 löpmeter, och barnen når den nedre själva.</li>
   <li><b>Långa plagg längs bakväggen</b>: overaller och vuxenrockar, hela 1,73 m.</li>
-  <li><b>Väggskenor</b> (t.ex. Jula Hard Head): bärlister under taket, överkant 2,55 m (taket lutar från 2,63 m vid höger vägg till 2,58 m vid vänster). Bakväggen får en bärlist på 120 cm med 3 skenor × 200 cm (ca 57 cm c/c). Vänster vägg får en bärlist på 60 cm med 2 skenor × 200 cm (ca 54 cm c/c) och hållare för den nedre barnstången. De hänger ner till ca 0,52 m. Höger vägg får en bärlist på 60 cm med 2 skenor × 60 cm (1,92–2,52 m), med 12 cm luft ovanför luckorna. Hyllplanen sticker ut ca 20 cm utanför konsolerna.</li>
+  <li><b>Väggskenor</b> (t.ex. Jula Hard Head): bärlister under taket, överkant 2,55 m (taket lutar från 2,63 m vid höger vägg till 2,58 m vid vänster). Bakväggen får en bärlist på 120 cm med 3 skenor (ca 57 cm c/c): 2 × 200 cm och 1 × 60 cm ovanför kassaskåpet. Vänster vägg får en bärlist på 60 cm med 2 skenor × 200 cm (ca 54 cm c/c) och hållare för den nedre barnstången. De hänger ner till ca 0,52 m. Höger vägg får en bärlist på 60 cm med 2 skenor × 60 cm (1,92–2,52 m), med 12 cm luft ovanför luckorna. Hyllplanen sticker ut ca 20 cm utanför konsolerna.</li>
 <li><b>Två hyllplan på höger vägg, ovanför internetcentralen och elcentralen</b>, 30 cm djupa, på ca 2,08 och 2,35 m. Det övre ligger i linje med överhyllan längs bakväggen. Väggen under ska vara fri, så att luckorna går att öppna. Dammsugaren och en kasse står på golvet.</li>
   <li><b>Extra överhylla på ca 2,35 m</b>, så att lådor och ramar inte behöver staplas. Kräver att takhöjden räcker.</li>
   <li><b>Rensa först</b>: leksaker till barnrummet, urvuxna kläder i märkta lådor högst upp, pulkor på krokar under säsong.</li>
@@ -137,7 +137,7 @@ for(let z=.06;z<D-.58;z+=.07){const L=.55+rnd()*.1;box(W-.5,W-.06,1.88-L,1.88,z-
 for(let z=.06;z<D-.58;z+=.075){const L=.5+rnd()*.1;box(W-.5,W-.06,.98-L,.98,z-.018,z+.018,pick());}
 for(const y of[2.08,2.345])box(0,.3,y,y+.025,0,D-.43,NEW);
 /* wall rails: bärlist under the ceiling, 200 cm väggskenor hung from it; short cut rails on the right wall above the hatches */
-box(.29,1.49,2.52,2.55,D-.015,D,0x8f8bb8);for(const x of[.32,.89,1.46])box(x-.0125,x+.0125,.52,2.52,D-.013,D,0x8f8bb8);
+box(.29,1.49,2.52,2.55,D-.015,D,0x8f8bb8);for(const x of[.32,.89,1.46])box(x-.0125,x+.0125,x<.5?1.92:.52,2.52,D-.013,D,0x8f8bb8);
 box(W-.015,W,2.52,2.55,.18,.78,0x8f8bb8);for(const z of[.21,.75]){box(W-.013,W,.52,2.52,z-.0125,z+.0125,0x8f8bb8);box(W-.30,W-.013,.985,1.03,z-.01,z+.01,0x8f8bb8);}
 box(0,.015,2.52,2.55,.18,.78,0x8f8bb8);for(const z of[.21,.75])box(0,.013,1.92,2.52,z-.0125,z+.0125,0x8f8bb8);
 const BK=[0x9a9a9a,0xcbb894,0xa9d3da];
