@@ -335,6 +335,10 @@ view.prepend(renderer.domElement);
 document.getElementById('loading').remove();
 
 const scene=new THREE.Scene();
+let lastPtr=false;addEventListener('pointerdown',()=>{lastPtr=true;},true);addEventListener('keydown',()=>{lastPtr=false;},true);
+// lists and sliders used with the mouse give up focus, so arrow keys go back to the 3D view (keyboard users keep them)
+addEventListener('change',e=>{const t=e.target;if(lastPtr&&t&&(t.tagName==='SELECT'||t.type==='range')&&t.blur)t.blur();},true);
+renderer.domElement.addEventListener('pointerdown',()=>{const a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur();});
 const camera=new THREE.PerspectiveCamera(45,1,0.05,200);
 const controls=new THREE.OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true; controls.dampingFactor=0.08; controls.maxPolarAngle=Math.PI*0.495; controls.minDistance=0.5; controls.maxDistance=45;
@@ -1517,7 +1521,7 @@ updateSun();
 {const tabs=[...document.querySelectorAll('.tabs [role=tab]')];const panel=$('panel');
  function showTab(k,focus){for(const t of tabs){const on=t.dataset.tab===k;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;$('pane-'+t.dataset.tab).hidden=!on;if(on&&focus)t.focus();}
    panel.classList.remove('collapsed');try{localStorage.setItem('lgh35-tab',k);}catch(e){}requestAnimationFrame(resize);}
- for(const t of tabs){t.addEventListener('click',()=>{if(t.getAttribute('aria-selected')==='true'&&matchMedia('(max-width:760px)').matches){panel.classList.toggle('collapsed');requestAnimationFrame(resize);return;}showTab(t.dataset.tab);});
+ for(const t of tabs){t.addEventListener('click',e=>{if(e.detail>0)t.blur();if(t.getAttribute('aria-selected')==='true'&&matchMedia('(max-width:760px)').matches){panel.classList.toggle('collapsed');requestAnimationFrame(resize);return;}showTab(t.dataset.tab);});
    t.addEventListener('keydown',e=>{const i=tabs.indexOf(t);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showTab(tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length].dataset.tab,true);}});}
  $('sheetToggle').onclick=()=>{panel.classList.toggle('collapsed');requestAnimationFrame(resize);};
  let k0='ov';try{k0=localStorage.getItem('lgh35-tab')||'ov';}catch(e){}if(!$('pane-'+k0))k0='ov';showTab(k0);
