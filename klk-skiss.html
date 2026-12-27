@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klädkammare – förslag A och B</title>
+<meta name="claude:search" content="Skiss som jämför två förslag på inredning av en liten klädkammare, 1,73 × 1,32 m. Planvy ovanifrån och vyer av bakvägg, vänster och höger vägg med mått, sida vid sida för förslag A och B, plus jämförelse och inköpslista. Ritningar i svartvitt med betongfärgade hyllor och ett gult kassaskåp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#eceae4);--mute:light-dark(#6b6b66,#a3a29b);--con:light-dark(#d8d8d4,#4a4a46);--line:light-dark(#111,#eceae4);--yel:#ffe600;--hat:light-dark(#9a9a94,#8a8984)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
+h1{font-weight:500;font-size:clamp(32px,6vw,48px);line-height:1.05;margin:8px 0 6px}
+h2{font-weight:500;font-size:24px;line-height:1.15;margin:40px 0 4px}
+p{margin:0 0 10px;max-width:70ch}
+.lead{color:var(--mute);margin-bottom:18px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px 28px;margin-top:12px}
+figure{margin:0}
+figcaption{font-weight:700;font-size:18px;margin-bottom:4px}
+figcaption span{font-weight:400;color:var(--mute);font-size:15px}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif}
+.note{font-size:14px;color:var(--mute);margin-top:6px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:14px 0 0}
+.key i{display:inline-block;width:22px;height:12px;vertical-align:-1px;margin-right:6px;border:1.5px solid var(--line)}
+.rows{display:grid;gap:14px;margin-top:12px;max-width:820px}
+.row b{display:block;font-weight:500;margin-bottom:4px}
+.bar{display:grid;grid-template-columns:28px minmax(0,1fr) 92px;align-items:center;gap:8px;font-size:15px;margin:3px 0}
+.bar div{height:18px;background:var(--con);border:1.5px solid var(--line)}
+.bar .b{background:var(--yel);border-color:#111}
+.bar span:last-child{text-align:end;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th,td{text-align:start;padding:7px 8px 7px 0;border-bottom:1px solid var(--con);vertical-align:top}
+td.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:var(--mute)}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px 28px}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Klädkammare – förslag A och B</h1>
+<p class="lead">1,73 × 1,32 m, tak 2,58–2,63 m. Mått i cm. Kassaskåpet (gult), elcentralen, internetcentralen och strömbrytaren sitter fast i båda förslagen.</p>
+
+<h2>Ovanifrån</h2>
+<p class="note">Dörren nedtill. Streckat = sitter högt upp (hatthyllor, övre hyllor). Randigt = hängande kläder.</p>
+<div class="pair" id="plan"></div>
+<div class="key"><span><i style="background:var(--con)"></i>hylla</span><span><i style="background:var(--yel);border-color:#111"></i>kassaskåp</span><span><i style="background:repeating-linear-gradient(90deg,var(--line) 0 1.5px,transparent 1.5px 5px)"></i>kläder</span><span><i style="border-style:dashed"></i>högt upp</span></div>
+
+<h2>Bakväggen</h2>
+<p class="note">Sedd från dörren. Vänster vägg till vänster.</p>
+<div class="pair" id="back"></div>
+
+<h2>Vänster vägg</h2>
+<p class="note">Dörrväggen till vänster, bakväggen till höger.</p>
+<div class="pair" id="left"></div>
+
+<h2>Höger vägg</h2>
+<p class="note">Bakväggen till vänster, dörrväggen till höger.</p>
+<div class="pair" id="right"></div>
+
+<h2>Jämförelse</h2>
+<div class="rows" id="cmp"></div>
+
+<h2>Inköp (Jula, kända priser)</h2>
+<div class="lists" id="buy"></div>
+<p class="note">Skenor och bärlister är gemensamma: 5 skenor × 200 cm (79,90 kr), bärlist 120 cm (79,90 kr) och 2 bärlister 60 cm (49 kr) = 577,40 kr. Dessutom skenor à 60 cm: 2 st i A, 4 st i B. Konsoler och klädstänger tillkommer.</p>
+</main>
+<script>
+{
+const W=173,D=132;
+// common fixed parts (cm). Local frame: x from the right wall (0) to the left wall (173); z from the door wall (0) to the back wall (132).
+const SAFE={x0:1,x1:46,z0:75,z1:130,h:60},NET={z0:2,z1:47,y0:120,y1:180},EL={z0:48,z1:88,y0:130,y1:180},SW={z0:20.5,z1:28.5,y0:92,y1:100};
+const P={
+ A:{name:'Förslag A',sub:'hängning på två väggar',
+  plan:[['c',5,W-5,D-53,D-3],['c',W-50,W-6,3,D-55],['hi',0,30,0,89],['hi',0,W,D-43,D]],
+  back:[['s',0,W,234,237,'hylla 234'],['c',5,W-5,75,188,'långa plagg']],
+  left:[['r',0,D-55,189,'stång 189'],['r',0,D-55,99,'barnstång 99'],['c',3,D-58,125,188],['c',3,D-58,40,98],['bl',18,78],['rl',21,52,252],['rl',75,52,252]],
+  right:[['s',0,89,208,210.5,'208'],['s',0,89,234.5,237,'234,5'],['bl',18,78],['rl',21,192,252],['rl',75,192,252]],
+  backRails:true},
+ B:{name:'Förslag B',sub:'hängning bak, hyllor på sidorna',
+  plan:[['c',3,50,D-53,D-3],['c',52,W-3,D-53,D-3],['hi',52,172,D-40,D],['s',W-30,W,6,66],['s',0,20,6,66],['hi',0,30,0,90],['hi',0,W,D-43,D]],
+  back:[['c',3,50,78,188,'rockar'],['c',52,W-2,125,188,'skjortor'],['s',52,172,112,113.6,'hylla 120×40'],['r2',54,170,100,'stång 100'],['c',52,W-2,45,98,'barn'],['h',62],['h',162]],
+  left:[['s',6,66,55,57.2,'55'],['s',6,66,90,92.2,'90'],['s',6,66,125,127.2,'125'],['s',6,66,160,162.2,'160'],['bl',6,66],['rl',12,52,252],['rl',60,52,252]],
+  right:[['s',6,66,38,40.2,'38 (20 djup)'],['s',6,66,68,70.2,'68 (20 djup)'],['s',0,90,208,210.5,'208'],['s',0,90,234.5,237,'234,5'],['rl',12,30,90],['rl',60,30,90],['bl',18,78],['rl',21,192,252],['rl',75,192,252]],
+  backRails:true}
+};
+const css=v=>`var(--${v})`;
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||7}" text-anchor="${o.a||'middle'}"${o.w?` font-weight="${o.w}"`:''}${o.f?` fill="${o.f}"`:''}>${t}</text>`;
+const R=(x,y,w,h,f,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="${o.st||css('line')}" stroke-width="${o.sw||.8}"${o.d?' stroke-dasharray="3 2"':''}/>`;
+const hatch='<defs><pattern id="hv" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0V3" stroke="currentColor" stroke-width=".55"/></pattern><pattern id="hh" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0H3" stroke="currentColor" stroke-width=".55"/></pattern></defs>';
+const dimH=(x0,x1,y,t)=>`<path d="M${x0} ${y}H${x1}M${x0} ${y-2}V${y+2}M${x1} ${y-2}V${y+2}" stroke="${css('mute')}" stroke-width=".5"/>`+T((x0+x1)/2,y-2,t,{s:6,f:css('mute')});
+const dimV=(x,y0,y1,t)=>`<path d="M${x} ${y0}V${y1}M${x-2} ${y0}H${x+2}M${x-2} ${y1}H${x+2}" stroke="${css('mute')}" stroke-width=".5"/><text x="${x-2}" y="${(y0+y1)/2}" font-size="6" text-anchor="middle" fill="${css('mute')}" transform="rotate(-90 ${x-2} ${(y0+y1)/2})">${t}</text>`;
+
+function plan(p){const X=x=>W-x,Y=z=>D-z;let s='';
+ // floor + walls
+ s+=R(0,0,W,D,'none',{sw:2.4});
+ s+=`<rect x="${X(95.5)}" y="${D-1.5}" width="75" height="3" fill="${css('bg')}"/>`+T(X(58),D+9,'dörr 75',{s:6.5});
+ for(const it of p.plan){const [k,x0,x1,z0,z1]=it;const x=X(x1),y=Y(z1),w=x1-x0,h=z1-z0;
+  if(k==='c')s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#hv)" stroke="none" style="color:var(--line)"/>`;
+  if(k==='s')s+=R(x,y,w,h,css('con'));
+  if(k==='hi')s+=R(x,y,w,h,'none',{d:1,st:css('hat'),sw:.7});}
+ s+=R(X(SAFE.x1),Y(SAFE.z1),SAFE.x1-SAFE.x0,SAFE.z1-SAFE.z0,'var(--yel)',{st:'#111'})+T(X(23.5),Y(102),'kassa-',{s:6,f:'#111'})+T(X(23.5),Y(102)+7,'skåp',{s:6,f:'#111'});
+ // hatches on the right wall (thick marks)
+ for(const [z0,z1] of[[NET.z0,NET.z1],[EL.z0,EL.z1]])s+=`<path d="M${W-.5} ${Y(z0)}V${Y(z1)}" stroke="${css('line')}" stroke-width="3"/>`;
+ s+=T(W+4,Y(45),'luckor',{s:6,a:'start'});
+ s+=dimH(0,W,-6,'173')+dimV(-6,0,D,'132');
+ s+=T(W/2,D/2-4,p.key==='A'?'gång 123':'gång 123',{s:7,f:css('mute')});
+ return `<svg viewBox="-16 -16 ${W+44} ${D+30}">${hatch}${s}</svg>`;}
+
+function elev(items,len,ceilL,ceilR,mirror,extra){const H=265,Y=y=>H-y,X=a=>mirror?len-a:a;let s='';
+ s+=`<path d="M0 ${Y(0)}H${len}" stroke="${css('line')}" stroke-width="2.4"/><path d="M0 ${Y(0)}V${Y(ceilL)}L${len} ${Y(ceilR)}V${Y(0)}" fill="none" stroke="${css('line')}" stroke-width="1.6"/>`;
+ s+=extra||'';
+ for(const it of items){const k=it[0];
+  if(k==='s'){const [,a0,a1,y0,y1,t]=it;const x=Math.min(X(a0),X(a1));s+=R(x,Y(y1),Math.abs(a1-a0),y1-y0,css('con'),{sw:.6});if(t)s+=T(x+Math.abs(a1-a0)/2,Y(y1)-2.5,t,{s:6.5});}
+  if(k==='c'){const [,a0,a1,y0,y1,t]=it;const x=Math.min(X(a0),X(a1));s+=`<rect x="${x}" y="${Y(y1)}" width="${Math.abs(a1-a0)}" height="${y1-y0}" fill="url(#hv)" style="color:var(--line)" opacity=".55"/>`;if(t)s+=`<rect x="${x+Math.abs(a1-a0)/2-22}" y="${Y((y0+y1)/2)-6}" width="44" height="9" fill="${css('bg')}"/>`+T(x+Math.abs(a1-a0)/2,Y((y0+y1)/2)+1,t,{s:6.5});}
+  if(k==='r'||k==='r2'){const [,a0,a1,y,t]=it;s+=`<path d="M${X(a0)} ${Y(y)}H${X(a1)}" stroke="${css('line')}" stroke-width="2"/>`;if(t)s+=T((X(a0)+X(a1))/2,Y(y)+8,t,{s:6.5});}
+  if(k==='h'){const [,a]=it;s+=`<path d="M${X(a)} ${Y(111)}V${Y(100)}" stroke="${css('line')}" stroke-width="1.4"/>`;}
+  if(k==='bl'){const [,a0,a1]=it;s+=R(Math.min(X(a0),X(a1)),Y(255),Math.abs(a1-a0),3,css('hat'),{sw:.4});}
+  if(k==='rl'){const [,a,y0,y1]=it;s+=`<path d="M${X(a)} ${Y(y0)}V${Y(y1)}" stroke="${css('hat')}" stroke-width="1.4"/>`;}}
+ s+=dimH(0,len,Y(0)+10,String(len));
+ return `<svg viewBox="-14 -6 ${len+28} ${H+22}">${hatch}${s}</svg>`;}
+
+const backFixed=()=>R(W-SAFE.x1,265-SAFE.h,SAFE.x1-SAFE.x0,SAFE.h,'var(--yel)',{st:'#111'})+T(W-23.5,265-28,'kassaskåp',{s:6,f:'#111'})
+ +R(0,265-202,W,3,css('con'),{sw:.6})+T(W/2,265-204.5,'hatthylla 200',{s:6.5})
+ +`<path d="M0 ${265-189}H${W}" stroke="${css('line')}" stroke-width="2"/>`+T(14,265-191,'stång 189',{s:6.5,a:'start'})
+ +R(W-149,265-255,120,3,css('hat'),{sw:.4})+[32,89,146].map(x=>`<path d="M${W-x} ${265-52}V${265-252}" stroke="${css('hat')}" stroke-width="1.4"/>`).join('');
+const leftFixed=()=>R(0,265-202,D-43,3,css('con'),{sw:.6})+T((D-43)/2,265-204.5,'hatthylla 200',{s:6.5});
+const rightFixed=()=>{const X=z=>D-z,Y=y=>265-y;return R(X(NET.z1),Y(NET.y1),NET.z1-NET.z0,NET.y1-NET.y0,'none',{sw:.9})+T(X((NET.z0+NET.z1)/2),Y(150),'internet',{s:6})+T(X((NET.z0+NET.z1)/2),Y(150)+7,'45×60',{s:6})
+ +R(X(EL.z1),Y(EL.y1),EL.z1-EL.z0,EL.y1-EL.y0,'none',{sw:.9})+T(X((EL.z0+EL.z1)/2),Y(155),'el',{s:6})+T(X((EL.z0+EL.z1)/2),Y(155)+7,'40×50',{s:6})
+ +R(X(SW.z1),Y(SW.y1),8,8,css('bg'),{sw:.8})+T(X(24.5)-7,Y(96)+2,'brytare',{s:5.5,a:'end'})
+ +R(X(SAFE.z1),Y(SAFE.h),SAFE.z1-SAFE.z0,SAFE.h,'var(--yel)',{st:'#111'})+T(X(102.5),Y(30),'kassaskåp',{s:6,f:'#111'});};
+
+const fig=(k,svg)=>`<figure><figcaption>${P[k].name} <span>${P[k].sub}</span></figcaption>${svg}</figure>`;
+for(const k of['A','B'])P[k].key=k;
+document.getElementById('plan').innerHTML=['A','B'].map(k=>fig(k,plan(P[k]))).join('');
+document.getElementById('back').innerHTML=['A','B'].map(k=>fig(k,elev(P[k].back.map(it=>{const c=[...it];if(c[0]!=='h'){c[1]=it[1];c[2]=it[2];}return c;}),W,258,263,true,backFixed()))).join('');
+document.getElementById('left').innerHTML=['A','B'].map(k=>fig(k,elev(P[k].left,D,258,258,false,leftFixed()))).join('');
+document.getElementById('right').innerHTML=['A','B'].map(k=>fig(k,elev(P[k].right,D,263,263,true,rightFixed()))).join('');
+
+const cmp=[['Hängyta, löpmeter',3.3,2.9,'m',4],['Hyllyta utöver hatthyllorna',1.3,1.5,'m²',2],['Fri gång mellan sidorna',1.23,1.23,'m',1.5]];
+document.getElementById('cmp').innerHTML=cmp.map(([t,a,b,u,mx])=>`<div class="row"><b>${t}</b>${[['A',a,''],['B',b,'b']].map(([n,v,c])=>`<div class="bar"><span>${n}</span><div class="${c}" style="width:${(v/mx*100).toFixed(1)}%"></div><span>${String(v).replace('.',',')} ${u}</span></div>`).join('')}</div>`).join('')
+ +`<p class="note">A ger mer hängyta (stänger på vänster vägg). B ger mer hyllyta, använder väggen under luckorna och har inga döda hörn. Rockarna i B hänger över kassaskåpet.</p>`;
+
+const buy={A:[['Hyllplan 90 × 30 (höger vägg, högt)',2,79.9],['Hyllplan 180 × 40, kapas till 173 (bakvägg, 234 cm)',1,199],['Klädstång + hållare för barnstången (vänster vägg)',1,null]],
+ B:[['Hyllplan 60 × 30 (vänster vägg)',4,49.9],['Hyllplan 60 × 30, sågas till 20 djup (höger vägg, lågt)',2,49.9],['Hyllplan 90 × 30 (höger vägg, högt)',2,79.9],['Hyllplan 120 × 40 (bakvägg, bär stången)',1,129],['Rörhållare 2-pack',1,79.9],['Teleskopisk klädstång 100–180',1,null]]};
+const kr=v=>v.toFixed(2).replace('.',',')+' kr';
+document.getElementById('buy').innerHTML=['A','B'].map(k=>{let sum=0;const rows=buy[k].map(([t,n,p])=>{if(p)sum+=n*p;return `<tr><td>${t}</td><td class="n">${n}</td><td class="n">${p?kr(n*p):'–'}</td></tr>`;}).join('');
+ return `<div><b style="font-weight:700;font-size:18px">${P[k].name}</b><table><thead><tr><th>Del</th><th>St</th><th>Pris</th></tr></thead><tbody>${rows}<tr><td><b>Summa kända</b></td><td></td><td class="n"><b>${kr(sum)}</b></td></tr></tbody></table></div>`;}).join('');
+}
+</script>
+</body>
+</html>
