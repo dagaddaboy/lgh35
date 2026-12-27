@@ -135,7 +135,6 @@ const STEPS=[
   ['f4','Leta reglarna med multidetektorn och markera dem','Kalibrera på tom vägg. Kontrollera med magnet. Oftast 45 eller 60 cm mellan reglarna.'],
   ['f5','Sök kablar med multidetektorn på höger vägg (tänd lampan först)','Runt internetcentralen, elcentralen och strömbrytaren (ca 1 m).'],
   ['f9','Hitta var betongen slutar på vänster vägg','Den går från dörrväggen till ca 62 cm in (mot hisschaktet). Knacka eller provborra.'],
-  ['f6','Såga 2 hyllplan 60 × 30 till 20 cm djup','Till höger vägg under luckorna, så att dörren hålls fri.'],
   ['f7','Mät bakväggen och kapa hyllplanet 180 × 40 till väggens bredd','Ca 173 cm.'],
   ['f8','Kapa klädstången till ca 116 cm']]},
  {t:'1. Bakväggen – bärlist och skenor',d:'back',items:[
@@ -155,19 +154,16 @@ const STEPS=[
  {t:'4. Höger vägg – ovanför luckorna',d:'rightHi',warn:'Gipsvägg med kablar till centralerna. Kör kabeldetektorn innan du borrar.',items:[
   ['h1','Bärlist 60 cm: överkant 2,62 m, från 18 till 78 cm från dörrväggen','Plåtskruv (ESSVE) i takskenans plåt.'],
   ['h2','Skenor 60 cm, 21 och 75 cm från dörrväggen','Når ner till 1,99 m, 19 cm ovanför luckorna. Nedre skruven i regel eller Cobra-plugg.'],
-  ['h3','4 konsoler 27 cm på 2,08 och 2,35 m och 2 hyllplan 90 × 30']]},
- {t:'5. Höger vägg – under luckorna',d:'rightLo',warn:'Strömbrytaren sitter på 0,92–1,00 m. Borra inte rakt under den.',items:[
-  ['h4','Skenor 60 cm direkt i väggen, 12 och 60 cm från dörrväggen, 30–90 cm över golvet','Gips: plåtskruv i regel eller Cobra-plugg.'],
-  ['h5','4 konsoler 17 cm på 38 och 68 cm och 2 hyllplan 60 × 20'],
-  ['h6','Kontrollera att dörren går att öppna helt och att strömbrytaren nås']]},
+  ['h3','4 konsoler 27 cm på 2,08 och 2,35 m och 2 hyllplan 90 × 30'],
+  ['h7','Lämna väggen under luckorna fri tills vidare','Hyllor där kan läggas till senare: 2 skenor 60 cm, 4 konsoler 17 cm och 2 hyllplan 60 × 30 sågade till 20 cm.']]},
  {t:'Inköp',d:null,items:[
   ['k1','Hyllplan 180 × 40','1 st · 199,00 kr'],['k2','Hyllplan 120 × 40','1 st · 129,00 kr'],['k3','Hyllplan 60 × 40','4 st · 279,60 kr'],
-  ['k4','Hyllplan 90 × 30','2 st · 159,80 kr'],['k5','Hyllplan 60 × 30 (sågas till 20 djup)','2 st · 99,80 kr'],
-  ['k6','Väggskena 200 cm','4 st · 319,60 kr'],['k7','Väggskena 60 cm','5 st'],['k8','Bärlist 120 cm','1 st · 79,90 kr'],['k9','Bärlist 60 cm','2 st · 98,00 kr'],
-  ['k10','Konsol 37 cm','13 st · 388,70 kr'],['k11','Konsol 27 cm','4 st · 119,60 kr'],['k12','Konsol 17 cm','4 st · 79,60 kr'],
+  ['k4','Hyllplan 90 × 30','2 st · 159,80 kr'],
+  ['k6','Väggskena 200 cm','4 st · 319,60 kr'],['k7','Väggskena 60 cm','3 st'],['k8','Bärlist 120 cm','1 st · 79,90 kr'],['k9','Bärlist 60 cm','2 st · 98,00 kr'],
+  ['k10','Konsol 37 cm','13 st · 388,70 kr'],['k11','Konsol 27 cm','4 st · 119,60 kr'],
   ['k13','Rörhållare 2-pack (Hard Head 016402)','1 st · 79,90 kr'],['k14','Klädstång, samma diameter som rörhållarna','1 st, kapas till 116 cm'],
   ['k15','Plåtskruv ESSVE 4,2 × 25 med borrspets','1 förp. (20 st)'],['k16','Gipsplugg Cobra TripleGrip 170VE','ca 25 st'],['k17','Plastplugg 6 mm + skruv 4–5 × 40 mm (vänster vägg)','ca 8 st'],
-  ['k19','Multidetektor Stanley STHT77588-0','1 st · 349,00 kr'],['k18','Kända priser','summa 2 381,50 kr']]}
+  ['k19','Multidetektor Stanley STHT77588-0','1 st · 349,00 kr'],['k18','Kända priser','summa 2 202,10 kr']]}
 ];
 const draw={back:()=>elev(B.back,W,258,263,true,backFixed()),left:()=>elev(B.left,D,258,258,false,leftFixed()),
  rightHi:()=>elev(B.rightHi,D,263,263,true,rightFixed()),rightLo:()=>elev(B.rightLo,D,263,263,true,rightFixed())};
