@@ -776,7 +776,7 @@ function klkIdag(g){const {W,D}=KLK,{K,C,S,rnd,pick}=klkKit(g,11);
 // above the internet central and fuse cabinet (2.08 and 2.345 m, the upper one in line with the extra top shelf along the back at 2.35 m)
 function klkForslag(g){const {W,D}=KLK,{K,rnd,pick}=klkKit(g,7);
   K(W-.29,W-.265,1.89,1.915,0,D-.55,mat.steel);
-  K(0,W,2.34,2.37,D-.43,D,mat.white);
+  K(0,W,2.34,2.37,D-.40,D,mat.white);
   K(W-.29,W-.265,.99,1.015,0,D-.55,mat.steel);
   for(let x=.05;x<W-.05;x+=.075){const L=.9+rnd()*.25;K(x-.02,x+.02,1.88-L,1.88,D-.53,D-.03,pick());}
   for(let z=.06;z<D-.58;z+=.07){const L=.55+rnd()*.1;K(W-.5,W-.06,1.88-L,1.88,z-.018,z+.018,pick());}
@@ -791,7 +791,7 @@ function klkForslag(g){const {W,D}=KLK,{K,rnd,pick}=klkKit(g,7);
   for(const y of[2.105,2.37])for(const z of[.04,.5])K(.03,.27,y,y+(y<2.2?.2:.22),z,z+.4,BK[Math.floor(rnd()*3)]);
   K(.04,.28,0,.3,.1,.45,0x333333);K(.08,.2,.3,.85,.38,.42,0x555555);
   for(let i=0;i<3;i++){const x=.3+i*.45;K(x,x+.38,2.02,2.3,D-.42,D-.04,0xa9d3da);}
-  for(let i=0;i<4;i++)K(.05+i*.42,.43+i*.42,2.37,2.6,D-.42,D-.06,i%2?0xf4f4f4:0xdfe8ea);
+  for(let i=0;i<4;i++)K(.05+i*.42,.43+i*.42,2.37,2.55,D-.39,D-.06,i%2?0xf4f4f4:0xdfe8ea);
   K(W-.42,W-.05,2.02,2.24,.1,.5,0xf4f4f4);K(W-.42,W-.05,2.02,2.2,.55,.85,0x4f5a3c);}
 
 // proposal B (2026-12-27): hanging only along the back wall, shelves on both side walls. Back: existing rod at 1.89, long coats
@@ -826,6 +826,8 @@ function klkHyllor(g){const {W,D}=KLK,{K,rnd,pick}=klkKit(g,5),RL=0xdedfdc,SD=.3
   for(const y of[2.105,2.37])for(const z of[.04,.5])K(.03,.27,y,y+(y<2.2?.2:.18),z,z+.4,BK[Math.floor(rnd()*4)]);
   K(.1,.38,.6,.72,D-.5,D-.15,0xcbb894);
   for(let i=0;i<3;i++){const x=.3+i*.45;K(x,x+.38,2.02,2.3,D-.42,D-.04,0xa9d3da);}
+  // second shelf above the back rod, as in proposal A (180 x 40 cut to 173), on the back-wall rails
+  K(0,W,2.34,2.37,D-.40,D,mat.white);for(let i=0;i<4;i++)K(.05+i*.42,.43+i*.42,2.37,2.55,D-.39,D-.06,i%2?0xf4f4f4:0xdfe8ea);
   K(W-.42,W-.05,2.02,2.24,.1,.5,0xf4f4f4);K(W-.42,W-.05,2.02,2.2,.55,.85,0x4f5a3c);}
 
 // ---------- movable furniture: builders (local frame: width along x, depth along z, front faces +z) ----------
