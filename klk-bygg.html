@@ -134,6 +134,7 @@ const STEPS=[
   ['f3','Kolla gipsens tjocklek','1 lager (13 mm): ESSVE 4,2 × 25 räcker. 2 lager (26 mm): köp 4,2 × 38 eller 45.'],
   ['f4','Leta stålreglarna med en magnet och markera dem','Oftast 45 eller 60 cm mellan reglarna.'],
   ['f5','Kör kabeldetektorn på höger vägg','Runt internetcentralen, elcentralen och strömbrytaren (ca 1 m).'],
+  ['f9','Hitta var betongen slutar på vänster vägg','Den går från dörrväggen till ca 62 cm in (mot hisschaktet). Knacka eller provborra.'],
   ['f6','Såga 2 hyllplan 60 × 30 till 20 cm djup','Till höger vägg under luckorna, så att dörren hålls fri.'],
   ['f7','Mät bakväggen och kapa hyllplanet 180 × 40 till väggens bredd','Ca 173 cm.'],
   ['f8','Kapa klädstången till ca 116 cm']]},
@@ -146,17 +147,17 @@ const STEPS=[
   ['b5','2 konsoler 40 cm på 1,12 m (skenorna 89 och 146) och hyllplanet 120 × 40','Hyllan går från 52 cm från höger vägg ända till vänster vägg.'],
   ['b6','Rörhållarna under hyllan 120 × 40: 28 cm från väggen, 62 och 162 cm från höger vägg','Korta träskruvar i hyllplanet.'],
   ['b7','Lägg i klädstången (116 cm)','Hänger på ca 1,0 m.']]},
- {t:'3. Vänster vägg',d:'left',items:[
-  ['l1','Bärlist 60 cm: överkant 2,57 m, från 6 till 66 cm från dörrväggen','Plåtskruv i takskenan.'],
-  ['l2','Skenor 200 cm, 12 och 60 cm från dörrväggen','Skruva fast längre ner i reglar eller med Cobra-plugg.'],
+ {t:'3. Vänster vägg',d:'left',warn:'Halvan mot dörren (ca 0–62 cm, mot hisschaktet) är betong: slagborr, 6 mm betongborr och plastplugg. Resten är gips.',items:[
+  ['l1','Bärlist 60 cm: överkant 2,57 m, från 6 till 66 cm från dörrväggen','Plastplugg i betongen. Den sista biten (efter ca 62 cm) i takskenan med plåtskruv.'],
+  ['l2','Skenor 200 cm, 12 och 60 cm från dörrväggen','Plastplugg i betongen. Hamnar skenan vid 60 cm precis där betongen slutar, flytta den till 56 cm.'],
   ['l3','8 konsoler 40 cm på 55, 90, 125 och 160 cm','Närmaste hack i skenan.'],
   ['l4','4 hyllplan 60 × 40']]},
- {t:'4. Höger vägg – ovanför luckorna',d:'rightHi',warn:'Delen närmast dörren är betong. Använd plastplugg och slagborr där, och kör kabeldetektorn först.',items:[
-  ['h1','Bärlist 60 cm: överkant 2,62 m, från 18 till 78 cm från dörrväggen','Plastplugg i betongen, plåtskruv i takskenan där det är gips.'],
-  ['h2','Skenor 60 cm, 21 och 75 cm från dörrväggen','Når ner till 1,99 m, 19 cm ovanför luckorna.'],
+ {t:'4. Höger vägg – ovanför luckorna',d:'rightHi',warn:'Gipsvägg med kablar till centralerna. Kör kabeldetektorn innan du borrar.',items:[
+  ['h1','Bärlist 60 cm: överkant 2,62 m, från 18 till 78 cm från dörrväggen','Plåtskruv (ESSVE) i takskenans plåt.'],
+  ['h2','Skenor 60 cm, 21 och 75 cm från dörrväggen','Når ner till 1,99 m, 19 cm ovanför luckorna. Nedre skruven i regel eller Cobra-plugg.'],
   ['h3','4 konsoler 30 cm på 2,08 och 2,35 m och 2 hyllplan 90 × 30']]},
  {t:'5. Höger vägg – under luckorna',d:'rightLo',warn:'Strömbrytaren sitter på 0,92–1,00 m. Borra inte rakt under den.',items:[
-  ['h4','Skenor 60 cm direkt i väggen, 12 och 60 cm från dörrväggen, 30–90 cm över golvet','Betong: plastplugg och skruv.'],
+  ['h4','Skenor 60 cm direkt i väggen, 12 och 60 cm från dörrväggen, 30–90 cm över golvet','Gips: plåtskruv i regel eller Cobra-plugg.'],
   ['h5','4 konsoler 20 cm på 38 och 68 cm och 2 hyllplan 60 × 20'],
   ['h6','Kontrollera att dörren går att öppna helt och att strömbrytaren nås']]},
  {t:'Inköp',d:null,items:[
@@ -165,7 +166,7 @@ const STEPS=[
   ['k6','Väggskena 200 cm','4 st · 319,60 kr'],['k7','Väggskena 60 cm','5 st'],['k8','Bärlist 120 cm','1 st · 79,90 kr'],['k9','Bärlist 60 cm','2 st · 98,00 kr'],
   ['k10','Konsol 40 cm','13 st'],['k11','Konsol 30 cm','4 st'],['k12','Konsol 20 cm','4 st'],
   ['k13','Rörhållare 2-pack (Hard Head 016402)','1 st · 79,90 kr'],['k14','Klädstång, samma diameter som rörhållarna','1 st, kapas till 116 cm'],
-  ['k15','Plåtskruv ESSVE 4,2 × 25 med borrspets','1 förp. (20 st)'],['k16','Gipsplugg Cobra TripleGrip 170VE','ca 25 st'],['k17','Plastplugg 6 mm + skruv 4–5 × 40 mm','ca 8 st'],
+  ['k15','Plåtskruv ESSVE 4,2 × 25 med borrspets','1 förp. (20 st)'],['k16','Gipsplugg Cobra TripleGrip 170VE','ca 25 st'],['k17','Plastplugg 6 mm + skruv 4–5 × 40 mm (vänster vägg)','ca 8 st'],
   ['k18','Kända priser','summa 1 444,60 kr']]}
 ];
 const draw={back:()=>elev(B.back,W,258,263,true,backFixed()),left:()=>elev(B.left,D,258,258,false,leftFixed()),

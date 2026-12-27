@@ -67,7 +67,7 @@ th{font-weight:500;color:var(--mute)}
 
 <h2>Inköp (Jula)</h2>
 <div class="lists" id="buy"></div>
-<p class="note">Streck = pris okänt. Pluggen bär 13 kg var i 13 mm gips och 21 kg i 16 mm, enligt förpackningen. Höger väggs halva mot dörren (mot hisschaktet) är betong: där används plastplugg och skruv, med slagborr och 6 mm betongborr. Bärlisterna på gipsväggarna skruvas med plåtskruv i takskenans plåt, och stålreglarna tar plåtskruv. Borra inte rakt ovanför eller under el- och internetcentralen, där går kablarna. Hatthyllorna och den övre stången på 189 cm finns redan.</p>
+<p class="note">Streck = pris okänt. Pluggen bär 13 kg var i 13 mm gips och 21 kg i 16 mm, enligt förpackningen. Vänster väggs halva mot dörren (ca 0–62 cm, mot hisschaktet) är betong: där används plastplugg och skruv, med slagborr och 6 mm betongborr. Övriga väggar är gips: bärlisterna skruvas med plåtskruv i takskenans plåt, och stålreglarna tar plåtskruv. Borra inte rakt ovanför eller under el- och internetcentralen, där går kablarna. Hatthyllorna och den övre stången på 189 cm finns redan.</p>
 </main>
 <script>
 {
@@ -149,13 +149,13 @@ const buy={A:[['Hyllplan 180 × 40, kapas till 173 (bakvägg, 234 cm)',1,199],['
   ['Väggskena 200 cm (bakvägg 2, vänster vägg 2)',4,79.9],['Väggskena 60 cm (bakvägg ovanför kassaskåpet 1, höger vägg 2)',3,null],
   ['Bärlist 120 cm (bakvägg)',1,79.9],['Bärlist 60 cm (vänster och höger vägg)',2,49],
   ['Konsol 40 cm (bakväggens övre hylla)',3,null],['Konsol 30 cm (höger vägg, högt)',4,null],
-  ['Klädstångshållare för skena (barnstången)',2,null],['Klädstång ca 77 cm (barnstången)',1,null],['Gipsplugg Cobra TripleGrip 170VE (6 mm borr), ca',20,null],['Plastplugg 6 mm + skruv 4–5 × 40 mm (höger vägg, betongdelen), ca',8,null]],
+  ['Klädstångshållare för skena (barnstången)',2,null],['Klädstång ca 77 cm (barnstången)',1,null],['Gipsplugg Cobra TripleGrip 170VE (6 mm borr), ca',20,null],['Plastplugg 6 mm + skruv 4–5 × 40 mm (vänster vägg, betongdelen), ca',8,null]],
  B:[['Hyllplan 180 × 40, kapas till 173 (bakvägg, 234 cm)',1,199],['Hyllplan 120 × 40 (bakvägg, bär stången)',1,129],['Hyllplan 60 × 40 (vänster vägg)',4,69.9],
   ['Hyllplan 90 × 30 (höger vägg, högt)',2,79.9],['Hyllplan 60 × 30, sågas till 20 djup (höger vägg, lågt)',2,49.9],
   ['Väggskena 200 cm (bakvägg 2, vänster vägg 2)',4,79.9],['Väggskena 60 cm (bakvägg ovanför kassaskåpet 1, höger vägg 4)',5,null],
   ['Bärlist 120 cm (bakvägg)',1,79.9],['Bärlist 60 cm (vänster vägg och höger vägg högt)',2,49],
   ['Konsol 40 cm (bakvägg 3 + 2, vänster vägg 8)',13,null],['Konsol 30 cm (höger vägg, högt)',4,null],['Konsol 20 cm (höger vägg, lågt)',4,null],
-  ['Rörhållare 2-pack (under hyllan 120 × 40)',1,79.9],['Klädstång, kapas till ca 116 cm (samma diameter som rörhållarna)',1,null],['Gipsplugg Cobra TripleGrip 170VE (6 mm borr), ca',25,null],['Plastplugg 6 mm + skruv 4–5 × 40 mm (höger vägg, betongdelen), ca',8,null]]};
+  ['Rörhållare 2-pack (under hyllan 120 × 40)',1,79.9],['Klädstång, kapas till ca 116 cm (samma diameter som rörhållarna)',1,null],['Gipsplugg Cobra TripleGrip 170VE (6 mm borr), ca',25,null],['Plastplugg 6 mm + skruv 4–5 × 40 mm (vänster vägg, betongdelen), ca',8,null]]};
 const kr=v=>v.toFixed(2).replace('.',',')+' kr';
 document.getElementById('buy').innerHTML=['A','B'].map(k=>{let sum=0;const rows=buy[k].map(([t,n,p])=>{if(p)sum+=n*p;return `<tr><td>${t}</td><td class="n">${n}</td><td class="n">${p?kr(n*p):'–'}</td></tr>`;}).join('');
  return `<div><b style="font-weight:700;font-size:18px">${P[k].name}</b><table><thead><tr><th>Del</th><th>St</th><th>Pris</th></tr></thead><tbody>${rows}<tr><td><b>Summa kända</b></td><td></td><td class="n"><b>${kr(sum)}</b></td></tr></tbody></table></div>`;}).join('');
