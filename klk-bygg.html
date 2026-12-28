@@ -76,7 +76,7 @@ const SAFE={x0:1,x1:46,z0:75,z1:130,h:60},NET={z0:2,z1:47,y0:120,y1:180},EL={z0:
 const B={plan:[['c',3,50,D-53,D-3],['c',52,W-3,D-53,D-3],['hi',52,172,D-40,D],['hi',0,W,D-40,D],['s',W-30,W,6,86],['hi',0,30,0,80],['hi',0,W,D-43,D]],
   back:[['s',0,W,234,237,'hylla 234'],['c',3,50,78,188,'rockar'],['c',52,W-2,125,188,'skjortor'],['s',52,172,112,113.6,'hylla 120×40'],['r2',54,170,100,'stång 100'],['c',52,W-2,45,98,'barn'],['h',62],['h',162]],
   left:[['s',6,86,55,57.2,'55'],['s',6,86,90,92.2,'90'],['s',6,86,125,127.2,'125'],['s',6,86,160,162.2,'160'],['bl',6,66],['rl',12,54,254],['rl',60,54,254]],
-  rightHi:[['s',0,80,208,210.5,'208'],['s',0,80,234.5,237,'234,5'],['bl',18,78,262],['rl',21,199,259],['rl',75,199,259]],
+  rightHi:[['s',0,80,215,217.5,'215'],['bl',18,78,262],['rl',21,199,259],['rl',75,199,259]],
   rightLo:[['s',6,66,38,40.2,'38 (20 djup)'],['s',6,66,68,70.2,'68 (20 djup)'],['rl',12,30,90],['rl',60,30,90]]};
 const css=v=>`var(--${v})`;
 const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||7}" text-anchor="${o.a||'middle'}"${o.w?` font-weight="${o.w}"`:''}${o.f?` fill="${o.f}"`:''}>${t}</text>`;
@@ -152,20 +152,20 @@ const STEPS=[
  {t:'3. Vänster vägg',d:'left',warn:'Halvan mot dörren (ca 0–62 cm, mot hisschaktet) är betong: slagborr, 6 mm betongborr och plastplugg. Resten är gips.',items:[
   ['l1','Bärlist 60 cm: överkant 2,57 m, från 6 till 66 cm från dörrväggen','Plastplugg i betongen. Den sista biten (efter ca 62 cm) i takskenan med plåtskruv.'],
   ['l2','Skenor 200 cm, 12 och 60 cm från dörrväggen','Plastplugg i betongen. Hamnar skenan vid 60 cm precis där betongen slutar, flytta den till 56 cm.'],
-  ['l3','10 konsoler 27 cm på 55, 90, 125, 160 och 200 cm','Närmaste hack i skenan.'],
-  ['l4','5 hyllplan 80 × 30','Från 6 till 86 cm från dörrväggen. Mät först att de går fria från kläderna på bakväggen.']]},
+  ['l3','8 konsoler 27 cm på 55, 90, 125 och 160 cm','Närmaste hack i skenan.'],
+  ['l4','4 hyllplan 80 × 30','Från 6 till 86 cm från dörrväggen. Mät först att de går fria från kläderna på bakväggen.']]},
  {t:'4. Höger vägg – ovanför luckorna',d:'rightHi',warn:'Gipsvägg med kablar till centralerna. Kör kabeldetektorn innan du borrar.',items:[
   ['h1','Bärlist 60 cm: överkant 2,62 m, från 18 till 78 cm från dörrväggen','Plåtskruv (ESSVE) i takskenans plåt.'],
   ['h2','Skenor 60 cm, 21 och 75 cm från dörrväggen','Når ner till 1,99 m, 19 cm ovanför luckorna. Nedre skruven i regel eller Cobra-plugg.'],
-  ['h3','4 konsoler 27 cm på 2,08 och 2,35 m och 2 hyllplan 80 × 30','Från dörrväggen och 80 cm in.'],
+  ['h3','2 konsoler 27 cm på 2,15 m och 1 hyllplan 80 × 30','Från dörrväggen och 80 cm in. Ca 45 cm fritt ovanför.'],
   ['h7','Lämna väggen under luckorna fri tills vidare','Hyllor där kan läggas till senare: 2 skenor 60 cm, 4 konsoler 17 cm och 2 hyllplan 60 × 30 sågade till 20 cm.']]},
  {t:'Inköp',d:null,items:[
-  ['k1','Hyllplan 180 × 40','2 st · 398,00 kr'],['k2','Hyllplan 120 × 40','1 st · 129,00 kr'],['k3','Hyllplan 80 × 30','7 st'],
+  ['k1','Hyllplan 180 × 40','2 st · 398,00 kr'],['k2','Hyllplan 120 × 40','1 st · 129,00 kr'],['k3','Hyllplan 80 × 30','5 st'],
   ['k6','Väggskena 200 cm','4 st · 319,60 kr'],['k20','Väggskena 160 cm','1 st'],['k7','Väggskena 60 cm','2 st'],['k8','Bärlist 120 cm','1 st · 79,90 kr'],['k9','Bärlist 60 cm','2 st · 98,00 kr'],
-  ['k10','Konsol 37 cm','8 st · 239,20 kr'],['k11','Konsol 27 cm','14 st · 418,60 kr'],
+  ['k10','Konsol 37 cm','8 st · 239,20 kr'],['k11','Konsol 27 cm','10 st · 299,00 kr'],
   ['k13','Rörhållare 2-pack (Hard Head 016402)','3 st · 239,70 kr'],['k14','Klädstång, samma diameter som rörhållarna','2 st, kapas till 116 och 173 cm'],
   ['k15','Plåtskruv ESSVE 4,2 × 25 med borrspets','1 förp. (20 st)'],['k16','Gipsplugg Cobra TripleGrip 170VE','ca 25 st'],['k17','Plastplugg 6 mm + skruv 4–5 × 40 mm (vänster vägg)','ca 8 st'],
-  ['k19','Multidetektor Stanley STHT77588-0','1 st · 349,00 kr'],['k18','Kända priser','summa 2 271,00 kr']]}
+  ['k19','Multidetektor Stanley STHT77588-0','1 st · 349,00 kr'],['k18','Kända priser','summa 2 151,40 kr']]}
 ];
 const draw={back:()=>elev(B.back,W,258,263,true,backFixed()),left:()=>elev(B.left,D,258,258,false,leftFixed()),
  rightHi:()=>elev(B.rightHi,D,263,263,true,rightFixed()),rightLo:()=>elev(B.rightLo,D,263,263,true,rightFixed())};
