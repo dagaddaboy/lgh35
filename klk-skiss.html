@@ -67,7 +67,7 @@ th{font-weight:500;color:var(--mute)}
 
 <h2>Inköp (Jula)</h2>
 <div class="lists" id="buy"></div>
-<p class="note">Streck = pris okänt. Pluggen bär 13 kg var i 13 mm gips och 21 kg i 16 mm, enligt förpackningen. Vänster väggs halva mot dörren (ca 0–62 cm, mot hisschaktet) är betong: där används plastplugg och skruv, med slagborr och 6 mm betongborr. Övriga väggar är gips: bärlisterna skruvas med plåtskruv i takskenans plåt, och stålreglarna tar plåtskruv. Borra inte rakt ovanför eller under el- och internetcentralen, där går kablarna. Hatthyllorna och den övre stången på 189 cm finns redan.</p>
+<p class="note">Streck = pris okänt. Pluggen bär 13 kg var i 13 mm gips och 21 kg i 16 mm, enligt förpackningen. Vänster väggs halva mot dörren (ca 0–62 cm, mot hisschaktet) är betong: där används plastplugg och skruv, med slagborr och 6 mm betongborr. Övriga väggar är gips: bärlisterna skruvas med plåtskruv i takskenans plåt, och stålreglarna tar plåtskruv. Borra inte rakt ovanför eller under el- och internetcentralen, där går kablarna. Rummet är tomt: hatthyllan och stången på 189 cm ingår i listan. Era två gamla hyllplan 132 × 40 återanvänds (streck = har ni redan). Samma diameter på stänger och hållare.</p>
 </main>
 <script>
 {
@@ -145,17 +145,17 @@ const cmp=[['Hängyta, löpmeter',3.3,2.9,'m',4],['Hyllyta utöver hatthyllorna'
 document.getElementById('cmp').innerHTML=cmp.map(([t,a,b,u,mx])=>`<div class="row"><b>${t}</b>${[['A',a,''],['B',b,'b']].map(([n,v,c])=>`<div class="bar"><span>${n}</span><div class="${c}" style="width:${(v/mx*100).toFixed(1)}%"></div><span>${String(v).replace('.',',')} ${u}</span></div>`).join('')}</div>`).join('')
  +`<p class="note">A ger mer hängyta (stänger på vänster vägg). B ger dubbelt så mycket hyllyta (40 cm djupa hyllor på vänster vägg), använder väggen under luckorna och har inga döda hörn. Båda har två hyllplan över bakväggens stång (200 och 234 cm). Rockarna i B hänger över kassaskåpet.</p>`;
 
-const buy={A:[['Hyllplan 180 × 40, kapas till 173 (bakvägg, 234 cm)',1,199],['Hyllplan 90 × 30 (höger vägg, högt)',2,79.9],
+const buy={A:[['Hyllplan 180 × 40, kapas till 173 (bakvägg, 200 och 234 cm)',2,199],['Era hyllplan 132 × 40, ett kapas till 89 (vänster vägg, 200 cm)',1,null],['Hyllplan 90 × 30 (höger vägg, högt)',2,79.9],
   ['Väggskena 200 cm (bakvägg 2, vänster vägg 2)',4,79.9],['Väggskena 60 cm (bakvägg ovanför kassaskåpet 1, höger vägg 2)',3,null],
   ['Bärlist 120 cm (bakvägg)',1,79.9],['Bärlist 60 cm (vänster och höger vägg)',2,49],
-  ['Konsol 37 cm (bakväggens övre hylla)',3,29.9],['Konsol 27 cm (höger vägg, högt)',4,29.9],
-  ['Klädstångshållare för skena (barnstången)',2,null],['Klädstång ca 77 cm (barnstången)',1,null],['Gipsplugg Cobra TripleGrip 170VE (6 mm borr), ca',20,null],['Plastplugg 6 mm + skruv 4–5 × 40 mm (vänster vägg, betongdelen), ca',8,null],['Multidetektor Stanley STHT77588-0 (reglar och kablar)',1,349]],
- B:[['Hyllplan 180 × 40, kapas till 173 (bakvägg, 234 cm)',1,199],['Hyllplan 120 × 40 (bakvägg, bär stången)',1,129],['Hyllplan 60 × 40 (vänster vägg)',4,69.9],
+  ['Konsol 37 cm (bakvägg 3 + 3, vänster vägg 2)',8,29.9],['Konsol 27 cm (höger vägg, högt)',4,29.9],
+  ['Rörhållare 2-pack (bakväggens stång 189, under hatthyllan)',2,79.9],['Klädstång ca 173 cm (bakvägg, 189)',1,null],['Klädstångshållare för skena (vänster vägg, 189 och 99)',4,null],['Klädstång ca 77 cm (vänster vägg)',2,null],['Gipsplugg Cobra TripleGrip 170VE (6 mm borr), ca',20,null],['Plastplugg 6 mm + skruv 4–5 × 40 mm (vänster vägg, betongdelen), ca',8,null],['Multidetektor Stanley STHT77588-0 (reglar och kablar)',1,349]],
+ B:[['Hyllplan 180 × 40, kapas till 173 (bakvägg, 200 och 234 cm)',2,199],['Hyllplan 120 × 40 (bakvägg, bär stången)',1,129],['Era hyllplan 132 × 40, kapas till 4 × 60 (vänster vägg)',2,null],['Hyllplan 60 × 40 (vänster vägg, 200 cm)',1,69.9],
   ['Hyllplan 90 × 30 (höger vägg, högt)',2,79.9],
   ['Väggskena 200 cm (bakvägg 2, vänster vägg 2)',4,79.9],['Väggskena 60 cm (bakvägg ovanför kassaskåpet 1, höger vägg 2)',3,null],
   ['Bärlist 120 cm (bakvägg)',1,79.9],['Bärlist 60 cm (vänster vägg och höger vägg högt)',2,49],
-  ['Konsol 37 cm (bakvägg 3 + 2, vänster vägg 8)',13,29.9],['Konsol 27 cm (höger vägg, högt)',4,29.9],
-  ['Rörhållare 2-pack (under hyllan 120 × 40)',1,79.9],['Klädstång, kapas till ca 116 cm (samma diameter som rörhållarna)',1,null],['Gipsplugg Cobra TripleGrip 170VE (6 mm borr), ca',25,null],['Plastplugg 6 mm + skruv 4–5 × 40 mm (vänster vägg, betongdelen), ca',8,null],['Multidetektor Stanley STHT77588-0 (reglar och kablar)',1,349]]};
+  ['Konsol 37 cm (bakvägg 3 + 3 + 2, vänster vägg 10)',18,29.9],['Konsol 27 cm (höger vägg, högt)',4,29.9],
+  ['Rörhållare 2-pack (under hyllan 120 × 40, och 3 hållare under hatthyllan)',3,79.9],['Klädstång ca 116 cm (nedre, 100)',1,null],['Klädstång ca 173 cm (övre, 189)',1,null],['Gipsplugg Cobra TripleGrip 170VE (6 mm borr), ca',25,null],['Plastplugg 6 mm + skruv 4–5 × 40 mm (vänster vägg, betongdelen), ca',8,null],['Multidetektor Stanley STHT77588-0 (reglar och kablar)',1,349]]};
 const kr=v=>v.toFixed(2).replace('.',',')+' kr';
 document.getElementById('buy').innerHTML=['A','B'].map(k=>{let sum=0;const rows=buy[k].map(([t,n,p])=>{if(p)sum+=n*p;return `<tr><td>${t}</td><td class="n">${n}</td><td class="n">${p?kr(n*p):'–'}</td></tr>`;}).join('');
  return `<div><b style="font-weight:700;font-size:18px">${P[k].name}</b><table><thead><tr><th>Del</th><th>St</th><th>Pris</th></tr></thead><tbody>${rows}<tr><td><b>Summa kända</b></td><td></td><td class="n"><b>${kr(sum)}</b></td></tr></tbody></table></div>`;}).join('');
