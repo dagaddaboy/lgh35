@@ -127,7 +127,7 @@ function elev(items,len,ceilL,ceilR,mirror,extra){const H=265,Y=y=>H-y,X=a=>mirr
 const backFixed=()=>R(W-SAFE.x1,265-SAFE.h,SAFE.x1-SAFE.x0,SAFE.h,'var(--yel)',{st:'#111'})+T(W-23.5,265-28,'kassaskåp',{s:6,f:'#111'})
  +R(0,265-202,W,3,css('con'),{sw:.6})+T(W/2,265-204.5,'hatthylla 200',{s:6.5})
  +`<path d="M0 ${265-189}H${W}" stroke="${css('line')}" stroke-width="2"/>`+T(14,265-191,'stång 189',{s:6.5,a:'start'})
- +R(W-149,265-257,120,3,css('hat'),{sw:.4})+[32,89,146].map(x=>`<path d="M${W-x} ${265-(x<50?194:54)}V${265-254}" stroke="${css('hat')}" stroke-width="1.4"/>`).join('');
+ +R(W-149,265-257,120,3,css('hat'),{sw:.4})+[32,89,146].map(x=>`<path d="M${W-x} ${265-(x<50?94:54)}V${265-254}" stroke="${css('hat')}" stroke-width="1.4"/>`).join('');
 const leftFixed=()=>R(0,265-202,D-43,3,css('con'),{sw:.6})+T((D-43)/2,265-204.5,'hatthylla 200',{s:6.5});
 const rightFixed=()=>{const X=z=>D-z,Y=y=>265-y;return R(X(NET.z1),Y(NET.y1),NET.z1-NET.z0,NET.y1-NET.y0,'none',{sw:.9})+T(X((NET.z0+NET.z1)/2),Y(150),'internet',{s:6})+T(X((NET.z0+NET.z1)/2),Y(150)+7,'45×60',{s:6})
  +R(X(EL.z1),Y(EL.y1),EL.z1-EL.z0,EL.y1-EL.y0,'none',{sw:.9})+T(X((EL.z0+EL.z1)/2),Y(155),'el',{s:6})+T(X((EL.z0+EL.z1)/2),Y(155)+7,'40×50',{s:6})
@@ -146,13 +146,13 @@ document.getElementById('cmp').innerHTML=cmp.map(([t,a,b,u,mx])=>`<div class="ro
  +`<p class="note">A ger mer hängyta (stänger på vänster vägg). B ger dubbelt så mycket hyllyta (40 cm djupa hyllor på vänster vägg), använder väggen under luckorna och har inga döda hörn. Båda har två hyllplan över bakväggens stång (200 och 234 cm). Rockarna i B hänger över kassaskåpet.</p>`;
 
 const buy={A:[['Hyllplan 180 × 40, kapas till 173 (bakvägg, 200 och 234 cm)',2,199],['Era hyllplan 132 × 40, ett kapas till 89 (vänster vägg, 200 cm)',1,null],['Hyllplan 90 × 30 (höger vägg, högt)',2,79.9],
-  ['Väggskena 200 cm (bakvägg 2, vänster vägg 2)',4,79.9],['Väggskena 60 cm (bakvägg ovanför kassaskåpet 1, höger vägg 2)',3,null],
+  ['Väggskena 200 cm (bakvägg 2, vänster vägg 2)',4,79.9],['Väggskena 160 cm (bakvägg ovanför kassaskåpet)',1,null],['Väggskena 60 cm (höger vägg)',2,null],
   ['Bärlist 120 cm (bakvägg)',1,79.9],['Bärlist 60 cm (vänster och höger vägg)',2,49],
   ['Konsol 37 cm (bakvägg 3 + 3, vänster vägg 2)',8,29.9],['Konsol 27 cm (höger vägg, högt)',4,29.9],
   ['Rörhållare 2-pack (bakväggens stång 189, under hatthyllan)',2,79.9],['Klädstång ca 173 cm (bakvägg, 189)',1,null],['Klädstångshållare för skena (vänster vägg, 189 och 99)',4,null],['Klädstång ca 77 cm (vänster vägg)',2,null],['Gipsplugg Cobra TripleGrip 170VE (6 mm borr), ca',20,null],['Plastplugg 6 mm + skruv 4–5 × 40 mm (vänster vägg, betongdelen), ca',8,null],['Multidetektor Stanley STHT77588-0 (reglar och kablar)',1,349]],
  B:[['Hyllplan 180 × 40, kapas till 173 (bakvägg, 200 och 234 cm)',2,199],['Hyllplan 120 × 40 (bakvägg, bär stången)',1,129],['Era hyllplan 132 × 40, kapas till 4 × 60 (vänster vägg)',2,null],['Hyllplan 60 × 40 (vänster vägg, 200 cm)',1,69.9],
   ['Hyllplan 90 × 30 (höger vägg, högt)',2,79.9],
-  ['Väggskena 200 cm (bakvägg 2, vänster vägg 2)',4,79.9],['Väggskena 60 cm (bakvägg ovanför kassaskåpet 1, höger vägg 2)',3,null],
+  ['Väggskena 200 cm (bakvägg 2, vänster vägg 2)',4,79.9],['Väggskena 160 cm (bakvägg ovanför kassaskåpet)',1,null],['Väggskena 60 cm (höger vägg)',2,null],
   ['Bärlist 120 cm (bakvägg)',1,79.9],['Bärlist 60 cm (vänster vägg och höger vägg högt)',2,49],
   ['Konsol 37 cm (bakvägg 3 + 3 + 2, vänster vägg 10)',18,29.9],['Konsol 27 cm (höger vägg, högt)',4,29.9],
   ['Rörhållare 2-pack (under hyllan 120 × 40, och 3 hållare under hatthyllan)',3,79.9],['Klädstång ca 116 cm (nedre, 100)',1,null],['Klädstång ca 173 cm (övre, 189)',1,null],['Gipsplugg Cobra TripleGrip 170VE (6 mm borr), ca',25,null],['Plastplugg 6 mm + skruv 4–5 × 40 mm (vänster vägg, betongdelen), ca',8,null],['Multidetektor Stanley STHT77588-0 (reglar och kablar)',1,349]]};
