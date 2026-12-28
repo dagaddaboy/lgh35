@@ -784,7 +784,7 @@ function klkForslag(g){const {W,D}=KLK,{K,rnd,pick}=klkKit(g,7);
   for(const y of[2.08,2.345])K(0,.3,y,y+.025,0,D-.43,mat.white);
   // wall rails (Jula Hard Head style: horizontal bärlist just under the ceiling, screwed into the steel ceiling track (left/back 2.54-2.57, right 2.59-2.62; ceiling slopes 2.63 right to 2.58 left), vertical väggskenor hung from it, 200 cm)
   const RL=0xdedfdc;
-  K(.29,1.49,2.54,2.57,D-.015,D,RL);for(const x of[.32,.89,1.46])K(x-.0125,x+.0125,x<.5?1.94:.54,2.54,D-.013,D,RL);            // back wall: 60 cm above the safe + 2 x 200 cm
+  K(.29,1.49,2.54,2.57,D-.015,D,RL);for(const x of[.32,.89,1.46])K(x-.0125,x+.0125,x<.5?.94:.54,2.54,D-.013,D,RL);            // back wall: 60 cm above the safe + 2 x 200 cm
   K(W-.015,W,2.54,2.57,.18,.78,RL);for(const z of[.21,.75]){K(W-.013,W,.54,2.54,z-.0125,z+.0125,RL);K(W-.30,W-.013,.985,1.03,z-.01,z+.01,RL);} // left wall: 60 cm bärlist, 2 x 200 cm + rod holders
   K(0,.015,2.59,2.62,.18,.78,RL);for(const z of[.21,.75])K(0,.013,1.99,2.59,z-.0125,z+.0125,RL);                // right wall: 2 x 60 cm rails above the hatches (1.92-2.52)
   const BK=[0x9a9a9a,0xcbb894,0xa9d3da];
@@ -810,7 +810,7 @@ function klkHyllor(g){const {W,D}=KLK,{K,rnd,pick}=klkKit(g,5),RL=0xdedfdc,SD=.3
   K(.54,1.70,.99,1.015,D-.29,D-.265,mat.steel);
   for(let x=.55;x<W-.05;x+=.07){const L=.55+rnd()*.1;K(x-.02,x+.02,1.88-L,1.88,D-.53,D-.03,pick());}
   for(let x=.55;x<W-.05;x+=.075){const L=.45+rnd()*.12;K(x-.02,x+.02,.98-L,.98,D-.53,D-.03,pick());}
-  K(.29,1.49,2.54,2.57,D-.015,D,RL);for(const x of[.32,.89,1.46])K(x-.0125,x+.0125,x<.5?1.94:.54,2.54,D-.013,D,RL);
+  K(.29,1.49,2.54,2.57,D-.015,D,RL);for(const x of[.32,.89,1.46])K(x-.0125,x+.0125,x<.5?.94:.54,2.54,D-.013,D,RL);
   // left wall: shelves at .55/.90/1.25/1.60 below the existing hat shelf (2.0)
   K(W-.015,W,2.54,2.57,.06,.66,RL);for(const z of[.12,.6])K(W-.013,W,.54,2.54,z-.0125,z+.0125,RL);
   for(const y of[.55,.9,1.25,1.6]){K(W-.40,W-.013,y,y+.022,.06,.66,mat.white);
