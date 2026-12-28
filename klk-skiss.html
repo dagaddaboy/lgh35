@@ -85,7 +85,7 @@ const P={
   plan:[['c',3,50,D-53,D-3],['c',52,W-3,D-53,D-3],['hi',52,172,D-40,D],['hi',0,W,D-40,D],['s',W-30,W,6,86],['hi',0,30,0,80],['hi',0,W,D-43,D]],
   back:[['s',0,W,234,237,'hylla 234'],['c',3,50,78,188,'rockar'],['c',52,W-2,125,188,'skjortor'],['s',52,172,112,113.6,'hylla 120×40'],['r2',54,170,100,'stång 100'],['c',52,W-2,45,98,'barn'],['h',62],['h',162]],
   left:[['s',6,86,55,57.2,'55'],['s',6,86,90,92.2,'90'],['s',6,86,125,127.2,'125'],['s',6,86,160,162.2,'160'],['bl',6,66],['rl',12,54,254],['rl',60,54,254]],
-  right:[['s',0,80,208,210.5,'208'],['s',0,80,234.5,237,'234,5'],['bl',18,78,262],['rl',21,199,259],['rl',75,199,259]],
+  right:[['s',0,80,215,217.5,'215'],['bl',18,78,262],['rl',21,199,259],['rl',75,199,259]],
   backRails:true}
 };
 const css=v=>`var(--${v})`;
@@ -150,10 +150,10 @@ const buy={A:[['Hyllplan 180 × 40, kapas till 173 (bakvägg, 200 och 234 cm)',2
   ['Bärlist 120 cm (bakvägg)',1,79.9],['Bärlist 60 cm (vänster och höger vägg)',2,49],
   ['Konsol 37 cm (bakvägg 3 + 3, vänster vägg 2)',8,29.9],['Konsol 27 cm (höger vägg, högt)',4,29.9],
   ['Rörhållare 2-pack (bakväggens stång 189, under hatthyllan)',2,79.9],['Klädstång ca 173 cm (bakvägg, 189)',1,null],['Klädstångshållare för skena (vänster vägg, 189 och 99)',4,null],['Klädstång ca 77 cm (vänster vägg)',2,null],['Gipsplugg Cobra TripleGrip 170VE (6 mm borr), ca',20,null],['Plastplugg 6 mm + skruv 4–5 × 40 mm (vänster vägg, betongdelen), ca',8,null],['Multidetektor Stanley STHT77588-0 (reglar och kablar)',1,349]],
- B:[['Hyllplan 180 × 40, kapas till 173 (bakvägg, 200 och 234 cm)',2,199],['Hyllplan 120 × 40 (bakvägg, bär stången)',1,129],['Hyllplan 80 × 30 (vänster vägg 5, höger vägg 2)',7,null],
+ B:[['Hyllplan 180 × 40, kapas till 173 (bakvägg, 200 och 234 cm)',2,199],['Hyllplan 120 × 40 (bakvägg, bär stången)',1,129],['Hyllplan 80 × 30 (vänster vägg 4, höger vägg 1)',5,null],
   ['Väggskena 200 cm (bakvägg 2, vänster vägg 2)',4,79.9],['Väggskena 160 cm (bakvägg ovanför kassaskåpet)',1,null],['Väggskena 60 cm (höger vägg)',2,null],
   ['Bärlist 120 cm (bakvägg)',1,79.9],['Bärlist 60 cm (vänster vägg och höger vägg högt)',2,49],
-  ['Konsol 37 cm (bakvägg 3 + 3 + 2)',8,29.9],['Konsol 27 cm (vänster vägg 10, höger vägg 4)',14,29.9],
+  ['Konsol 37 cm (bakvägg 3 + 3 + 2)',8,29.9],['Konsol 27 cm (vänster vägg 8, höger vägg 2)',10,29.9],
   ['Rörhållare 2-pack (under hyllan 120 × 40, och 3 hållare under hatthyllan)',3,79.9],['Klädstång ca 116 cm (nedre, 100)',1,null],['Klädstång ca 173 cm (övre, 189)',1,null],['Gipsplugg Cobra TripleGrip 170VE (6 mm borr), ca',25,null],['Plastplugg 6 mm + skruv 4–5 × 40 mm (vänster vägg, betongdelen), ca',8,null],['Multidetektor Stanley STHT77588-0 (reglar och kablar)',1,349]]};
 const kr=v=>v.toFixed(2).replace('.',',')+' kr';
 document.getElementById('buy').innerHTML=['A','B'].map(k=>{let sum=0;const rows=buy[k].map(([t,n,p])=>{if(p)sum+=n*p;return `<tr><td>${t}</td><td class="n">${n}</td><td class="n">${p?kr(n*p):'–'}</td></tr>`;}).join('');
