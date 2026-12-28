@@ -811,15 +811,15 @@ function klkHyllor(g){const {W,D}=KLK,{K,rnd,pick}=klkKit(g,5),RL=0xdedfdc,SD=.3
   for(let x=.55;x<W-.05;x+=.07){const L=.55+rnd()*.1;K(x-.02,x+.02,1.88-L,1.88,D-.53,D-.03,pick());}
   for(let x=.55;x<W-.05;x+=.075){const L=.45+rnd()*.12;K(x-.02,x+.02,.98-L,.98,D-.53,D-.03,pick());}
   K(.29,1.49,2.54,2.57,D-.015,D,RL);for(const x of[.32,.89,1.46])K(x-.0125,x+.0125,x<.5?.94:.54,2.54,D-.013,D,RL);
-  // left wall: shelves at .55/.90/1.25/1.60 below the existing hat shelf (2.0)
+  // left wall: 80 x 30 shelves at .55/.90/1.25/1.60 below the hat shelf (2.0); 60 x 40 was too short on site (2026-12-28)
   K(W-.015,W,2.54,2.57,.06,.66,RL);for(const z of[.12,.6])K(W-.013,W,.54,2.54,z-.0125,z+.0125,RL);
-  for(const y of[.55,.9,1.25,1.6]){K(W-.40,W-.013,y,y+.022,.06,.66,mat.white);
-    const yy=y+.022;fold(W-.38,W-.03,yy,.08,.32,4+Math.floor(rnd()*3));K(W-.38,W-.03,yy,yy+.2,.38,.64,BK[Math.floor(rnd()*4)]);}
-  K(W-.38,W-.03,0,.12,.05,.3,0x2d2d2d);K(W-.38,W-.03,0,.12,.36,.62,0xb08850);
-  // right wall: two shelves above the hatches (2.08/2.345); the wall below the hatches is left free for now (shelves there can be added later: 20 cm deep at .38/.68, rails at z .12/.60)
+  for(const y of[.55,.9,1.25,1.6]){K(W-.30,W-.013,y,y+.022,.06,.86,mat.white);
+    const yy=y+.022;fold(W-.28,W-.03,yy,.08,.40,4+Math.floor(rnd()*3));K(W-.28,W-.03,yy,yy+.2,.46,.82,BK[Math.floor(rnd()*4)]);}
+  K(W-.28,W-.03,0,.12,.05,.3,0x2d2d2d);K(W-.28,W-.03,0,.12,.36,.62,0xb08850);
+  // right wall: two 80 x 30 shelves above the hatches (2.08/2.345; 90 did not fit on site); the wall below the hatches is left free for now (shelves there can be added later: 20 cm deep at .38/.68, rails at z .12/.60)
   K(0,.015,2.59,2.62,.18,.78,RL);for(const z of[.21,.75])K(0,.013,1.99,2.59,z-.0125,z+.0125,RL);
-  for(const y of[2.08,2.345])K(0,SD,y,y+.025,0,D-.43,mat.white);
-  for(const y of[2.105,2.37])for(const z of[.04,.5])K(.03,.27,y,y+(y<2.2?.2:.18),z,z+.4,BK[Math.floor(rnd()*4)]);
+  for(const y of[2.08,2.345])K(0,SD,y,y+.025,0,.80,mat.white);
+  for(const y of[2.105,2.37])for(const [z0,z1] of[[.03,.4],[.43,.78]])K(.03,.27,y,y+(y<2.2?.2:.18),z0,z1,BK[Math.floor(rnd()*4)]);
   K(.1,.38,.6,.72,D-.5,D-.15,0xcbb894);
   for(let i=0;i<3;i++){const x=.3+i*.45;K(x,x+.38,2.02,2.3,D-.42,D-.04,0xa9d3da);}
   // second shelf above the back rod, as in proposal A (180 x 40 cut to 173), on the back-wall rails
