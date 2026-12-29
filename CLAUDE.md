@@ -102,3 +102,5 @@ furn   tri 27966  sx 34296.72  sy 61657.95 sz 125267.49
 - Renderingen är bara provad med mjukvarugrafik (≈8 s per omgång). Den behöver verifieras och kalibreras på riktigt grafikkort: exponering, portalernas styrka `2.2*d*k` och env-styrkan `.1+1.1*d`.
 - **Fas 4 – nya funktioner** (förslag): parkettriktning per rum, flera val samtidigt och gruppflytt, egna möbler och mått, bättre möbelmodeller, delningslänk eller skrivskyddad vy.
 - **Fas 5 – teknik:** dela upp koden i moduler (granska strict mode först), rendering på begäran i stället för varje bildruta, bygg- och testpipeline.
+
+- Klädkammaren är byggd (2026-12-29). Huvudvarianten visar `klkHyllor` (förslag B som byggt, höjder lästa från foton). Den gamla klädkammaren (`klkIdag`) finns kvar som varianten "Klädkammare – före". Engångsflyttningen `ensureKlkReal` sätter flaggan `klkReal` på huvudvarianten så att den inte körs igen.

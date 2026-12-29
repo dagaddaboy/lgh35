@@ -1155,7 +1155,7 @@ const CAT={
   plant:{name:'Växt',w:.4,d:.4,m:mat.plant,b:plant},
   lamp:{name:'Golvlampa',w:.35,d:.35,m:mat.linen,b:lamp}
 };Object.assign(CAT,ART_CAT);
-Object.assign(CAT,{klkIdag:{name:'Klädkammare – idag',w:1.73,d:1.32,m:mat.white,b:klkIdag},klkForslag:{name:'Klädkammare – förslag',w:1.73,d:1.32,m:mat.white,b:klkForslag},klkHyllor:{name:'Klädkammare – som byggd',w:1.73,d:1.32,m:mat.white,b:klkHyllor}});
+Object.assign(CAT,{klkIdag:{name:'Klädkammare – före',w:1.73,d:1.32,m:mat.white,b:klkIdag},klkForslag:{name:'Klädkammare – förslag',w:1.73,d:1.32,m:mat.white,b:klkForslag},klkHyllor:{name:'Klädkammare – som byggd',w:1.73,d:1.32,m:mat.white,b:klkHyllor}});
 
 
 walls.traverse(o=>{o.receiveShadow=true;});
@@ -1446,6 +1446,20 @@ function ensureKlkB(){if(klkBBusy||!canEdit||!layouts.length)return;const src=la
       const {id,...meta}=src;wb.set(db.doc(COL+'/'+src.id),{...meta,klkB:true});
       await wb.commit();setStatus('Ny variant i listan: Klädkammare – förslag B');}catch(e){klkBBusy=false;}},()=>{klkBBusy=false;});}
 
+// one-time (2026-12-29): the closet is built, so the main variant shows it (klkHyllor = proposal B as built) and the old closet
+// (klkIdag) is kept as the variant 'Klädkammare – före'. Runs after ensureKlkB; the flag klkReal on the source doc stops a rerun.
+let klkRealBusy=false;
+function ensureKlkReal(){if(klkRealBusy||!canEdit||!layouts.length)return;const src=layouts.find(l=>l.id==='nuvarande')||layouts[0];
+  if(!src.klkB||src.klkReal||layouts.some(l=>l.id==='klk-fore'))return;klkRealBusy=true;
+  const un=db.collection(COL+'/'+src.id+'/items').onSnapshot(async sn=>{if(sn.metadata&&sn.metadata.fromCache)return;un();
+    try{const wb=db.batch();let klk=false;
+      wb.set(db.doc(COL+'/klk-fore'),{name:'Klädkammare – före',order:Math.max(...layouts.map(l=>+l.order||0))+1});
+      for(const d of sn.docs){const it=d.data();wb.set(db.doc(COL+'/klk-fore/items/'+d.id),it);
+        if(it.type==='klkIdag'||it.type==='klkForslag'){wb.update(d.ref,{type:'klkHyllor',w:1.73,d:1.32});klk=true;}}
+      if(!klk)wb.set(db.doc(COL+'/'+src.id+'/items/klk-byggd'),{type:'klkHyllor',x:6.66,z:3.815,rot:0,w:1.73,d:1.32});
+      const {id,...meta}=src;wb.set(db.doc(COL+'/'+src.id),{...meta,klkReal:true});
+      await wb.commit();setStatus('Klädkammaren visas som byggd. Den gamla finns som variant: Klädkammare – före');}catch(e){klkRealBusy=false;}},()=>{klkRealBusy=false;});}
+
 // connect to Firebase (config in firebase-config.js)
 let unsubLayouts=null;
 function stopAll(){if(unsubLayouts){unsubLayouts();unsubLayouts=null;}if(unsubItems){unsubItems();unsubItems=null;}select(null);clearItems();layoutId=null;layouts=[];}
@@ -1467,7 +1481,7 @@ $('seedBtn').onclick=async()=>{const b=$('seedBtn');b.disabled=true;setStatus('L
     let stored=null;try{stored=localStorage.getItem('lgh35-layout');}catch(e){}
     unsubLayouts=db.collection(COL).onSnapshot(sn=>{layouts=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(+a.order||0)-(+b.order||0));
         $('seedBtn').hidden=sn.size>0;
-        ensureKlkB();
+        ensureKlkB();ensureKlkReal();
         if(!layoutId){const pick=(stored&&layouts.some(l=>l.id===stored))?stored:(layouts.some(l=>l.id==='nuvarande')?'nuvarande':(layouts[0]?layouts[0].id:'nuvarande'));switchLayout(pick);}
         else if(layouts.length&&!layouts.some(l=>l.id===layoutId)){select(null);switchLayout(layouts[0].id);}
         else renderLayouts();},
